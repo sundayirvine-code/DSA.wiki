@@ -19,10 +19,12 @@ Examples:
 
 By using structures we are defining our own type by combining other data types  
  
-`struct Point{
+```
+struct Point{
        int x;
        int y;
-};`  
+};
+```  
 
 #### Abstract Data Types(ADT)  
 Similar to user defined data types but further define operations  
