@@ -41,4 +41,14 @@ We don't know how these operations are performed. Abstract Data Types hide imple
 details from the user.  
 There are multiple ways to implement an ADT.  
 Example:  
-A stack can be implemented using arrays or linked lists
+A stack can be implemented using arrays or linked lists  
+The program which uses such a data structure is called a `client program` while  
+the program that implements the data structure is called `implementation.`  
+#### ADVANTAGES OF ADT  
+1. We can use operations without having to know their implementation.
+2. If in future the implementation of an ADT is changed, the client program will work the same way.
+3. We are able to separate usage from implementation.
+4. Provide abstraction. i.e. hiding details from the user  
+
+Since different data structures can be used to implement an ADT, the choice of data structure to use  
+is based on its time and space efficiency.
