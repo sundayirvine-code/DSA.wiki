@@ -1,4 +1,3 @@
-# DATA STRUCTURES AND ALGORITHMS
 `Data` - collection of characters  
 `Information` - data that is arranged in a systematic way so that it becomes meaningful  
 
