@@ -12,15 +12,3 @@ We need to know about data structures so that we can provide an appropriate way 
 pattern to form an image. 2D array is used.  
 3. Graph - Used to store friendship information on a social networking site  
 
-### DATA TYPES AND ABSTRACT DATA TYPES  
-#### Primitive Data Types  
-- Defines a certain domain of values  
-- Defines operations allowed on those values  
-
-Example:  
-1. #### Int  
-- Takes only integer values  
-- Operations: Addition, Subtraction, Multiplication, Division, Bitwise operations, %  
-2. #### Float  
-- Takes only floating point values
-- Operations: Addition, Subtraction, Multiplication, Division, modulo & Bitwise operations are not allowed
