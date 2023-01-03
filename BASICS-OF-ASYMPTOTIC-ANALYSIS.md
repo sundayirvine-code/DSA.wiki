@@ -16,6 +16,7 @@ Downsides of this approach:
 - Different machines may produce different outcomes.  
 
 2. Examine Input size  
+
 Running time generally depends on the size of input.  
 This is the best approach.  
 
@@ -55,3 +56,5 @@ therefore the time complexity for this function can be written as:
 `f(n)` = $5n^2$  
 We are getting the approximate time complexity because its very close to the actual result.   
 The concept of calculating the approximate measure of of time complexity is called `asymptotic analysis`
+
+![asyptotic](https://user-images.githubusercontent.com/86722164/210371385-569f096e-4314-4dad-8235-f111dfec611d.PNG)
