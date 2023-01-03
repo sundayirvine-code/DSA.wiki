@@ -16,4 +16,29 @@ Downsides of this approach:
 - Different machines may produce different outcomes.  
 
 2. Examine Input size  
-Running time generally depends on the size of input.
+Running time generally depends on the size of input.  
+This is the best approach.  
+
+if `n` is the size of input, then `f(n)` is a function where `n` denotes time complexity.  
+`f(n)` represents the number of instructions executed for the input value n.  
+Finding `f(n)` for complex functions is not that easy.  
+
+We are interested in the growth rate of `f(n)` with respect to `n` because it might be possible that for  
+a smaller input size, one data structure may seem better than the other but for larger input size, it may not.  
+The concept is applicable in comparing two algorithms as well.  
+Example:  
+`f(n) =` $5n^2$ + 6n + 12  
+this represents the number of instructions performed.  
+for n = 1:  
+the percentage of running time due to $5n^2$:  
+$(5(1)^2$ / $5(1)^2$ + 6 + 12) * 100 = 21.74%  
+
+the percentage of running time due to 6n:  
+6(1) / $5(1)^2$ + 6 + 12) * 100 = 26.09%  
+
+the percentage of running time due to 12:  
+12 / $5(1)^2$ + 6 + 12) * 100 = 52.17%  
+
+It seems that most of the time is consumed by the factor 12  
+but with larger values of `n` i.e. growth rate, the squared term $5n^2$  
+consumes most of the time.
