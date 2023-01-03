@@ -20,10 +20,12 @@ Examples:
 By using structures we are defining our own type by combining other data types  
  
 ```
+
 struct Point{
        int x;
        int y;
 };
+
 ```  
 
 #### Abstract Data Types(ADT)  
