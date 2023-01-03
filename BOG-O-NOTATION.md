@@ -1,0 +1,1 @@
+Used to find the the performance of any algorithm by providing order of growth of the function.
