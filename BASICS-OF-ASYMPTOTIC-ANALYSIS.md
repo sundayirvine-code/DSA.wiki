@@ -41,4 +41,17 @@ the percentage of running time due to 12:
 
 It seems that most of the time is consumed by the factor 12  
 but with larger values of `n` i.e. growth rate, the squared term $5n^2$  
-consumes most of the time.
+consumes most of the time.  
+
+| `n`  |  $5n^2$| `6n` | `12` |
+| ---- | ---------| ---- | ---- |
+| 1  |  21.74% | 26.09%  |  52.17% |
+| 10  | 87.41%  | 10.49%  | 2.09%  |
+| 100  | 98.79%  | 1.19%  |  0.02% |
+| 1000  |  99.88% | 0.12%  |  0.0002% |
+
+There is no harm in eliminating the rest of the terms as they are not contributing much to the time  
+therefore the time complexity for this function can be written as:  
+`f(n)` = $5n^2$  
+We are getting the approximate time complexity because its very close to the actual result.   
+The concept of calculating the approximate measure of of time complexity is called `asymptotic analysis`
