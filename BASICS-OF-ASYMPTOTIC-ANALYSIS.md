@@ -10,6 +10,7 @@ Inserting an element at the beginning of a linked list is way faster than in an 
 How do we find the time complexity/ running time of an operation performed on a data structure?  
 1. Examine exact running time.  
 Exact runtime isn't practical in calculating time complexity.  
+
 Downsides of this approach:  
 - Runtime may vary with input size from one data structure to the next
 - Different machines may produce different outcomes.  
