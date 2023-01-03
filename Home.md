@@ -12,7 +12,7 @@ pattern to form an image. 2D array is used.
 3. Graph - Used to store friendship information on a social networking site  
 
 ### DATA TYPES AND ABSTRACT DATA TYPES  
-Primitive Data Types  
+#### Primitive Data Types  
 - Defines a certain domain of values  
 - Defines operations allowed on those values  
 
