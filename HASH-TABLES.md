@@ -92,7 +92,80 @@ HashTable* create_table(int size) {
 }
 
 ```  
-`calloc` creates `size` number of memory spaces of size `Ht_item`  
-As a C/ C++ programmer, it is your responsibility to free up memory that you have allocated on the heap using `malloc()` or `calloc()`.   
+`calloc` creates `size` number of memory spaces of size `Ht_item`     
 
 ### 5. FREE MEMORY  
+As a C/ C++ programmer, it is your responsibility to free up memory that you have allocated on the heap using `malloc()` or `calloc()`.  
+```
+void free_item(Ht_item* item) {
+    // Frees an item
+    free(item->key);
+    free(item->value);
+    free(item);
+}
+
+void free_table(HashTable* table) {
+    // Frees the table
+    for (int i=0; i<table->size; i++) {
+        Ht_item* item = table->items[i];
+        if (item != NULL)
+            free_item(item);
+    }
+
+    free(table->items);
+    free(table);
+}
+
+```  
+
+### INSERT INTO THE HASH TABLE  
+Algorithm:  
+- create an item based on the key: value pair.
+- compute the index based on the hash function  
+- check if the index is already occupied or not
+- if not occupied, insert value to position index
+- otherwise its a collision and we need to handle it.  
+
+To create an item, call the `create_item(key, value)` 
+Use the `hash_function(key)` function to get the index.  
+If we are inserting the key for the first time, the item must be NULL. Otherwise the exact key:value pair already exists , or it is a collision. In this case we'll define another function `handle_collision()`, which handles a collision.  
+
+```
+void handle_collision(HashTable* table, Ht_item* item);
+
+void ht_insert(HashTable* table, char* key, char* value) {
+	// Create the item
+	Ht_item* item = create_item(key, value);
+
+	Ht_item* current_item = table->items[index];
+	
+	if (current_item == NULL) {
+	    // Key does not exist.
+	    if (table->count == table->size) {
+	        // Hash Table Full
+	        printf("Insert Error: Hash Table is full\n");
+	        return;
+	    }
+	    
+	    // Insert directly
+	    table->items[index] = item; 
+	    table->count++;
+	}
+
+	else {
+    		// Scenario 1: We only need to update value
+    		if (strcmp(current_item->key, key) == 0) {
+        		strcpy(table->items[index]->value, value);
+        		return;
+    		}
+    
+    	else {
+			// Scenario 2: Collision
+		  	// We will handle case this a bit later
+          	handle_collision(table, item);
+          	return;
+    	}
+	}
+}
+
+```  
