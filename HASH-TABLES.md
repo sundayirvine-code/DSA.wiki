@@ -1,3 +1,4 @@
+### 0. INTRO
 A hash table is a data structure used to store keys/values in a way that allows for fast insertion and retrieval.  
 In C you can implement a hash table using an array of linked lists or an array of arrays.  
 Hash tables are also called associative arrays.  
@@ -51,7 +52,7 @@ struct HashTable {
 }HashTable;
 
 ```  
-### CREATE THE HASH TABLE ITEMS
+### 3. CREATE THE HASH TABLE ITEMS
 We need to allocate memory for the key and value then retun a pointer to the item.  
 ```
 Ht_item* create_item(char* key, char* value) {
@@ -70,7 +71,7 @@ Ht_item* create_item(char* key, char* value) {
 }
 
 ```  
-### CREATE THE HASH TABLE  
+### 4. CREATE THE HASH TABLE  
 This allocates memory for the wrapper structure HashTable and sets all  items which are pointers to NULL.  
 ```
 HashTable* create_table(int size) {
@@ -91,4 +92,4 @@ HashTable* create_table(int size) {
 `calloc` creates `size` number of memory spaces of size `Ht_item`  
 As a C/ C++ programmer, it is your responsibility to free up memory that you have allocated on the heap using `malloc()` or `calloc()`.   
 
-### FREE MEMORY  
+### 5. FREE MEMORY  
