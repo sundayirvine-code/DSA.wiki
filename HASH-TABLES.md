@@ -29,8 +29,8 @@ unsigned long hash_function(char* str) {
 The strings `hel` and `Cau` collide since they have the same ASCII value.
 N/B : We must return a number within the capacity of the hash table otherwise, we may access `unbound memory location` leading to an error.  
 
-### 2. DEFINE HASH TABLE DATA STRUCTURE  
-A hash table is an array of items which themselves are a key: value pair.  
+### 2. DEFINE ITEM(NODE) STRUCTURE  
+A hash table is an array of items(nodes) which themselves are a key: value pair.  
 Let's define our item structure.  
 ```
 // Struct for a key/value pair
@@ -39,7 +39,8 @@ typedef struct Ht_item{
   char* value;
 } Ht_item;
 
-```
+```  
+### 3. DEFINE HASH TABLE STRUCTURE
 The hash table is an array of pointers. These pointers point to the first node of a linked list.  
 We will also keep track of the number of elements/ items/ nodes in the hash table using `count`, and store the size of the table in `size`.  
 Hash Table structure  
@@ -52,8 +53,9 @@ struct HashTable {
 }HashTable;
 
 ```  
-### 3. CREATE THE HASH TABLE ITEMS
-We need to allocate memory for the key and value then retun a pointer to the item.  
+### 4. CREATE THE HASH TABLE ITEMS  
+a function that creates table items.  
+We need to allocate memory for the key and value then return a pointer to the item.  
 ```
 Ht_item* create_item(char* key, char* value) {
     // Creates a pointer to a new hash table item
@@ -71,7 +73,8 @@ Ht_item* create_item(char* key, char* value) {
 }
 
 ```  
-### 4. CREATE THE HASH TABLE  
+### 5. CREATE THE HASH TABLE  
+A function that creates a hash table.   
 This allocates memory for the wrapper structure HashTable and sets all  items which are pointers to NULL.  
 ```
 HashTable* create_table(int size) {
