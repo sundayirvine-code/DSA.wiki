@@ -94,7 +94,7 @@ HashTable* create_table(int size) {
 ```  
 `calloc` creates `size` number of memory spaces of size `Ht_item`     
 
-### 5. FREE MEMORY  
+### 6. FREE MEMORY  
 As a C/ C++ programmer, it is your responsibility to free up memory that you have allocated on the heap using `malloc()` or `calloc()`.  
 ```
 void free_item(Ht_item* item) {
@@ -118,7 +118,7 @@ void free_table(HashTable* table) {
 
 ```  
 
-### INSERT INTO THE HASH TABLE  
+### 7. INSERT INTO THE HASH TABLE  
 Algorithm:  
 - create an item based on the key: value pair.
 - compute the index based on the hash function  
@@ -169,3 +169,52 @@ void ht_insert(HashTable* table, char* key, char* value) {
 }
 
 ```  
+
+### 8. Search Items in the Hash Table  
+If we want to check if the insertion was done correctly, we also need to define a search function, that checks if the key exists or not, and returns the corresponding value if it does.  
+It simply moves to non-NULL items and compares the key. Otherwise, we will return NULL   
+```
+char* ht_search(HashTable* table, char* key) {
+    // Searches the key in the hashtable
+    // and returns NULL if it doesn't exist
+    int index = hash_function(key);
+    Ht_item* item = table->items[index];
+
+    // Ensure that we move to a non NULL item
+    if (item != NULL) {
+        if (strcmp(item->key, key) == 0)
+            return item->value;
+    }
+    return NULL;
+}
+
+```  
+### 9. PRINT HASH TABLE   
+```
+void print_table(HashTable* table) {
+    printf("\nHash Table\n-------------------\n");
+    for (int i=0; i<table->size; i++) {
+        if (table->items[i]) {
+            printf("Index:%d, Key:%s, Value:%s\n", i, table->items[i]->key, table->items[i]->value);
+        }
+    }
+    printf("-------------------\n\n");
+}
+
+```  
+### 10. HANDLE COLLISSIONS  
+There are different ways through which a collision can be resolved.  
+We will look a Separate `Chaining` which aims to create independent chains for all items that have the same hash index.  
+We will create these chains using Linked lists.  
+When there is a collision, we will add the items that collide on the same index on an `overflow Bucket List`. Thus we will not have to delete any existing records on our hash table.  
+Due to linked lists having `O(n)` time complexity for insertion, searching and deletion, in case of a collision, we will have a worst case access time of `O(n)`. The advantage of this method is that it is a good choice if your hash table has a low capacity. 
+
+### 11. DELETE FROM HASH TABLE  
+The method is similar to insertion  
+Algorithm:  
+- Compute the hash index and get the item
+- if it's NULL, we don't need to do anything.  
+- otherwise compare keys and if there is no collision chain for that index, remove the item from the table.  
+- if a collision chain exists, remove the element and shift the links accordingly  
+
+
