@@ -23,7 +23,8 @@ typedef struct hash_table {
     struct linked_list **array;
 } hash_table;
 
-```   
+```  
+The `hash_table` structure has two fields: `size`, which stores the size of the hash table, and `array`, which is a pointer to an array of pointers to linked list nodes. 
 
 ### 2. LINKED LIST NODE STRUCTURE  
 Define a structure for the linked list nodes. Each node should have a key, value, and a pointer to the next node.  
@@ -35,6 +36,7 @@ typedef struct linked_list {
 } linked_list;
 
 ```
+The `linked_list` structure has three fields: `key`, which stores the key of the key-value pair; `value`, which stores the value of the key-value pair; and `next`, which is a pointer to the next node in the linked list.  
 
 ### 3. HASH FUNCTION IMPLEMENTATION  
 Implement a hash function to map the keys to indices in the array. A simple hash function that can be used is the `modulo operator`:
@@ -48,6 +50,9 @@ int hash(char *key, int size) {
 }
 
 ```  
+- The function takes two arguments: `key`, which is a pointer to a null-terminated string representing the key; and `size`, which is the size of the hash table.  
+- The function first initializes a variable `sum` to 0. It then iterates through the characters in the key using a for loop, adding the ASCII values of each character to sum.  
+- Finally, the function returns the remainder of `sum` divided by `size`. This maps the key to an index in the array of the hash table.  
 
 ### 4. CREATE HASH TABLE FUNCTION  
 Implement a function to create a new hash table. This function should allocate memory for the hash table and initialize the size and array variables.  
@@ -66,9 +71,15 @@ hash_table *create_hash_table(int size) {
 }
 
 ```  
+- The function takes a single argument: `size`, which is the size of the hash table.  
+- The function begins by allocating memory for the hash table using the `malloc()` function and storing the result in a pointer `ht`  
+- It then sets the `size` field of `ht` to the `size` argument, and allocates memory for the array of pointers to linked list nodes using the `malloc()` function. 
+- The function then uses a for loop to initialize each element of the array to NULL. 
+- Finally, the function returns the pointer to the newly created hash table.  
+
 
 ### 5. INSERT FUNCTION  
-Implement a function to insert a key-value pair into the hash table. This function should use the hash function to determine the index in the array and then add the key-value pair to the linked list at that index. If the key already exists in the hash table, the function should update the value.If the key does not exist, the function creates a new node and adds it to the beginning of the linked list at the index determined by the hash function. This handles collisions by chaining the nodes with different keys together in the linked list.  
+Implement a function to insert a key-value pair into the hash table. This function should use the hash function to determine the index in the array and then add the key-value pair to the linked list at that index. If the key already exists in the hash table, the function should update the value. If the key does not exist, the function creates a new node and add it to the beginning of the linked list at the index determined by the hash function. This handles collisions by chaining the nodes with different keys together in the linked list.  
 ```
 void insert(hash_table *ht, char *key, char *value) {
     int index = hash(key, ht->size);
@@ -92,6 +103,13 @@ void insert(hash_table *ht, char *key, char *value) {
 }
 
 ```  
+- The function takes three arguments: `ht`, which is a pointer to the hash table; `key`, which is a pointer to a null-terminated string representing the key; and `value`, which is a pointer to a null-terminated string representing the value.  
+- The function begins by calculating the index in the array where the key-value pair should be stored using the `hash function`.  
+- It then initializes a pointer `node` to the first node in the linked list at that index  
+- The while loop iterates through the linked list until node becomes NULL, which indicates that the end of the list has been reached.  
+- The if statement checks if the current node's key matches the key we are trying to insert. If it does, the function updates the value of the current node and returns.
+- If the key does not exist in the hash table, the function creates a new node and adds it to the beginning of the linked list at the index determined by the hash function. 
+- It does this by allocating memory for the new node using the `malloc()` function, setting the `key` and `value` fields of the node to the `key` and `value` arguments, and updating the `next` field to point to the current head of the linked list. It then updates the head of the linked list to the new node.
 
 ### 6. GET FUNCTION IMPLEMENTATION  
 Implement a function to retrieve the value for a given key from the hash table. This function should use the hash function to determine the index in the array and then search the linked list at that index for the key. If the key is found, the function should return the value; otherwise, it should return a sentinel value indicating that the key was not found.  
@@ -112,6 +130,10 @@ char *get(hash_table *ht, char *key) {
 }
 
 ```  
+- The function takes two arguments: `ht`, which is a pointer to the hash table; and `key`, which is a pointer to a null-terminated string representing the key. 
+- The function begins by calculating the index in the array where the key-value pair is stored using the `hash` function. It then initializes a pointer `node` to the first node in the linked list at that index. 
+- The while loop iterates through the linked list until `node` becomes `NULL`, which indicates that the end of the list has been reached. The if statement checks if the current node's key matches the key we are searching for. If it does, the function returns the value of the current node. 
+- If the key is not found in the hash table, the function reaches the end of the linked list and the while loop terminates. In this case, the function returns `NULL`.
 
 ### 7. REMOVE FUNCTION IMPLEMENTATION  
 Implement a function to remove a key-value pair from the hash table. This function should use the hash function to determine the index in the array and then search the linked list at that index for the key. If the key is found, the function should remove the node from the linked list and free the memory.  
