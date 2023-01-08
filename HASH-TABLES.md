@@ -138,12 +138,36 @@ void remove_key(hash_table *ht, char *key) {
     }
 }
 ```  
--The first line of the function calculates the index in the array where the key-value pair is stored using the hash function.  
--The second line initializes a pointer `node` to the first node in the linked list at that index.  
--The third line initializes a pointer `prev` to `NULL`. `prev` will be used to keep track of the previous node while iterating through the linked list.  
--The while loop iterates through the linked list until `node` becomes `NULL`, which indicates that the end of the list has been reached.  
--The if statement checks if the current node's key matches the key we are searching for.
--If the key is found, the if-else statement checks if the node is the first node in the linked list. If it is, the head of the linked list is updated to point to the next node.
+- The first line of the function calculates the index in the array where the key-value pair is stored using the hash function.  
+- The second line initializes a pointer `node` to the first node in the linked list at that index.  
+- The third line initializes a pointer `prev` to `NULL`. `prev` will be used to keep track of the previous node while iterating through the linked list.  
+- The while loop iterates through the linked list until `node` becomes `NULL`, which indicates that the end of the list has been reached.  
+- The if statement checks if the current node's key matches the key we are searching for.
+- If the key is found, the if-else statement checks if the node is the first node in the linked list. If it is, the head of the linked list is updated to point to the next node.
 - If it is not the first node, the previous node's next pointer is updated to skip over the current node. This removes the current node from the linked list.
--Finally, the function frees the memory allocated for the `key`, `value`, and `node` itself using the `free()` function. The function then returns.
--If the key is not found in the hash table, the function simply reaches the end of the linked list and the while loop terminates, and the function returns without doing anything.
+- Finally, the function frees the memory allocated for the `key`, `value`, and `node` itself using the `free()` function. The function then returns.
+- If the key is not found in the hash table, the function simply reaches the end of the linked list and the while loop terminates, and the function returns without doing anything.  
+
+### 8. DESTROY HASH TABLE FUNCTION  
+Implement a function to destroy the hash table and free all allocated memory. This function should iterate through the array and free all the nodes in each linked list, and then free the array and the hash table itself.  
+```  
+void destroy_hash_table(hash_table *ht) {
+    for (int i = 0; i < ht->size; i++) {
+        linked_list *node = ht->array[i];
+        while (node != NULL) {
+            linked_list *temp = node;
+            node = node->next;
+            free(temp->key);
+            free(temp->value);
+            free(temp);
+        }
+    }
+    free(ht->array);
+    free(ht);
+}
+
+```
+- The function begins with a for loop that iterates through each element of the array in the hash table. For each element, it initializes a pointer `node` to the first node in the linked list.  
+- The inner while loop then iterates through the linked list, freeing the memory allocated for the `key`, `value`, and `node` itself using the `free()` function. It does this by first storing a pointer to the current node in a temporary variable `temp`, and then updating `node` to point to the next node. This allows the current node to be freed without losing the reference to the next node.  
+- Once the inner while loop has completed, the for loop continues to the next element of the array  
+- After the for loop has completed, the function frees the memory allocated for the array and the hash table itself.  
