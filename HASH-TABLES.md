@@ -143,3 +143,7 @@ void remove_key(hash_table *ht, char *key) {
 -The third line initializes a pointer `prev` to `NULL`. `prev` will be used to keep track of the previous node while iterating through the linked list.  
 -The while loop iterates through the linked list until `node` becomes `NULL`, which indicates that the end of the list has been reached.  
 -The if statement checks if the current node's key matches the key we are searching for.
+-If the key is found, the if-else statement checks if the node is the first node in the linked list. If it is, the head of the linked list is updated to point to the next node.
+- If it is not the first node, the previous node's next pointer is updated to skip over the current node. This removes the current node from the linked list.
+-Finally, the function frees the memory allocated for the `key`, `value`, and `node` itself using the `free()` function. The function then returns.
+-If the key is not found in the hash table, the function simply reaches the end of the linked list and the while loop terminates, and the function returns without doing anything.
