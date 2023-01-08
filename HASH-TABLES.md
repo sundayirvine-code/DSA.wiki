@@ -1,220 +1,145 @@
 ### 0. INTRO
-A hash table is a data structure used to store keys/values in a way that allows for fast insertion and retrieval.  
+A hash table is a data structure used to store key:value pairs in a way that allows for fast insertion and retrieval(look-up) of data.  
 In C you can implement a hash table using an array of linked lists or an array of arrays.  
-Hash tables are also called associative arrays.  
-Hast tables use a hash function to compute indexes for the key. Based on the Hash Table index, we can store the value at the appropriate location.  
-If two different keys get the same index, we need to use other data structures (buckets) to account for these collisions.  
+Hash tables are also called `associative arrays`.  
+Hash tables use a hash function to compute indexes for the key. Based on the Hash Table index, we can store the value at the appropriate location.  
+If two different keys get the same index, we need to use other data structures (buckets) to account for these collisions. Buckets can be linked lists or arrays. 
 If we choose a good hash function, the chances of collision are almost zero.  
-On average, the time complexity is O(1) constant access time. This is called Amortized Time Complexity.  
+On average, the time complexity is O(1) constant access time. This is called `Amortized Time Complexity`.  
+Hash tables are flexible as they can be used to implement a wide variety of data structures such as sets, maps and dictionaries.  
 Knowing how to construct a hash table from scratch is a crucial skill.  
 Any hash table implementation has the following components:  
 - A good Hash function to map keys to values  
 - A hash table data structure that supports `insert`, `search`, `delete` operations.  
 - A data structure to account for collision of keys.  
 
-### 1. CHOOSE A HASH FUNCTION  
-choose a good hash function that has low chance for collision.  
-For illustration purposes, we'll use a simple hash function that simply sums the ASCII values of the string.  
+
+Here is a step-by-step implementation of a hash table with chaining in C:  
+### 1. HASH TABLE STRUCTURE
+Define a structure for the hash table that includes an array of linked lists and a size variable to keep track of the number of elements in the hash table.  
 ```
-#define CAPACITY 50000 // Size of the Hash Table
-
-unsigned long hash_function(char* str) {
-    unsigned long i = 0;
-    for (int j=0; str[j]; j++)
-        i += str[j];
-    return i % CAPACITY;
-}
-
-```  
-The strings `hel` and `Cau` collide since they have the same ASCII value.
-N/B : We must return a number within the capacity of the hash table otherwise, we may access `unbound memory location` leading to an error.  
-
-### 2. DEFINE ITEM(NODE) STRUCTURE  
-A hash table is an array of items(nodes) which themselves are a key: value pair.  
-Let's define our item structure.  
-```
-// Struct for a key/value pair
-typedef struct Ht_item{
-  char* key;
-  char* value;
-} Ht_item;
-
-```  
-### 3. DEFINE HASH TABLE STRUCTURE
-The hash table is an array of pointers. These pointers point to the first node of a linked list.  
-We will also keep track of the number of elements/ items/ nodes in the hash table using `count`, and store the size of the table in `size`.  
-Hash Table structure  
-```
-struct HashTable {
-    /*array of pointers to table items*/
-    Ht_item** items;
+typedef struct hash_table {
     int size;
-    int count;
-}HashTable;
+    struct linked_list **array;
+} hash_table;
 
-```  
-### 4. CREATE THE HASH TABLE ITEMS  
-a function that creates table items.  
-We need to allocate memory for the key and value then return a pointer to the item.  
+```   
+
+### 2. LINKED LIST NODE STRUCTURE  
+Define a structure for the linked list nodes. Each node should have a key, value, and a pointer to the next node.  
 ```
-Ht_item* create_item(char* key, char* value) {
-    // Creates a pointer to a new hash table item
-    Ht_item* item = (Ht_item*) malloc (sizeof(Ht_item));
-    if (!item)
-        return (NULL);
-    // the key and value are also character arrays so we have to allocate memory for them
-    item->key = (char*) malloc (strlen(key) + 1);
-    item->value = (char*) malloc (strlen(value) + 1);
-    
-    item->key = key;
-    item->value = value;
+typedef struct linked_list {
+    char *key;
+    char *value;
+    struct linked_list *next;
+} linked_list;
 
-    return item;
+```
+
+### 3. HASH FUNCTION IMPLEMENTATION  
+Implement a hash function to map the keys to indices in the array. A simple hash function that can be used is the `modulo operator`:
+```
+int hash(char *key, int size) {
+    int sum = 0;
+    for (int i = 0; key[i] != '\0'; i++) {
+        sum += key[i];
+    }
+    return sum % size;
 }
 
 ```  
-### 5. CREATE THE HASH TABLE  
-A function that creates a hash table.   
-This allocates memory for the wrapper structure HashTable and sets all  items which are pointers to NULL.  
+
+### 4. CREATE HASH TABLE FUNCTION  
+Implement a function to create a new hash table. This function should allocate memory for the hash table and initialize the size and array variables.  
 ```
-HashTable* create_table(int size) {
-    // Creates a pointer to a new HashTable
-    HashTable* table = (HashTable*) malloc (sizeof(HashTable));
-    if(!table)
-        return (NULL);
-    table->size = size;
-    table->count = 0;
-    table->items = (Ht_item**) calloc (table->size, sizeof(Ht_item*));
-    for (int i=0; i<table->size; i++)
-        table->items[i] = NULL;
+hash_table *create_hash_table(int size) {
+    hash_table *ht = malloc(sizeof(hash_table));
+    ht->size = size;
+    ht->array = malloc(size * sizeof(linked_list *));
 
-    return table;
-}
-
-```  
-`calloc` creates `size` number of memory spaces of size `Ht_item`     
-
-### 6. FREE MEMORY  
-As a C/ C++ programmer, it is your responsibility to free up memory that you have allocated on the heap using `malloc()` or `calloc()`.  
-```
-void free_item(Ht_item* item) {
-    // Frees an item
-    free(item->key);
-    free(item->value);
-    free(item);
-}
-
-void free_table(HashTable* table) {
-    // Frees the table
-    for (int i=0; i<table->size; i++) {
-        Ht_item* item = table->items[i];
-        if (item != NULL)
-            free_item(item);
+    // Initialize each element of the array to NULL
+    for (int i = 0; i < size; i++) {
+        ht->array[i] = NULL;
     }
 
-    free(table->items);
-    free(table);
+    return ht;
 }
 
 ```  
 
-### 7. INSERT INTO THE HASH TABLE  
-Algorithm:  
-- create an item based on the key: value pair.
-- compute the index based on the hash function  
-- check if the index is already occupied or not
-- if not occupied, insert value to position index
-- otherwise its a collision and we need to handle it.  
-
-To create an item, call the `create_item(key, value)` 
-Use the `hash_function(key)` function to get the index.  
-If we are inserting the key for the first time, the item must be NULL. Otherwise the exact key:value pair already exists , or it is a collision. In this case we'll define another function `handle_collision()`, which handles a collision.  
-
+### 5. INSERT FUNCTION  
+Implement a function to insert a key-value pair into the hash table. This function should use the hash function to determine the index in the array and then add the key-value pair to the linked list at that index. If the key already exists in the hash table, the function should update the value.If the key does not exist, the function creates a new node and adds it to the beginning of the linked list at the index determined by the hash function. This handles collisions by chaining the nodes with different keys together in the linked list.  
 ```
-void handle_collision(HashTable* table, Ht_item* item);
+void insert(hash_table *ht, char *key, char *value) {
+    int index = hash(key, ht->size);
+    linked_list *node = ht->array[index];
 
-void ht_insert(HashTable* table, char* key, char* value) {
-	// Create the item
-	Ht_item* item = create_item(key, value);
-
-	Ht_item* current_item = table->items[index];
-	
-	if (current_item == NULL) {
-	    // Key does not exist.
-	    if (table->count == table->size) {
-	        // Hash Table Full
-	        printf("Insert Error: Hash Table is full\n");
-	        return;
-	    }
-	    
-	    // Insert directly
-	    table->items[index] = item; 
-	    table->count++;
-	}
-
-	else {
-    		// Scenario 1: We only need to update value
-    		if (strcmp(current_item->key, key) == 0) {
-        		strcpy(table->items[index]->value, value);
-        		return;
-    		}
-    
-    	else {
-			// Scenario 2: Collision
-		  	// We will handle case this a bit later
-          	handle_collision(table, item);
-          	return;
-    	}
-	}
-}
-
-```  
-
-### 8. Search Items in the Hash Table  
-If we want to check if the insertion was done correctly, we also need to define a search function, that checks if the key exists or not, and returns the corresponding value if it does.  
-It simply moves to non-NULL items and compares the key. Otherwise, we will return NULL   
-```
-char* ht_search(HashTable* table, char* key) {
-    // Searches the key in the hashtable
-    // and returns NULL if it doesn't exist
-    int index = hash_function(key);
-    Ht_item* item = table->items[index];
-
-    // Ensure that we move to a non NULL item
-    if (item != NULL) {
-        if (strcmp(item->key, key) == 0)
-            return item->value;
+    // Key already exists, update the value
+    while (node != NULL) {
+        if (strcmp(node->key, key) == 0) {
+            node->value = value;
+            return;
+        }
+        node = node->next;
     }
+
+    // Key does not exist, insert new node
+    node = malloc(sizeof(linked_list));
+    node->key = key;
+    node->value = value;
+    node->next = ht->array[index];
+    ht->array[index] = node;
+}
+
+```  
+
+### 6. GET FUNCTION IMPLEMENTATION  
+Implement a function to retrieve the value for a given key from the hash table. This function should use the hash function to determine the index in the array and then search the linked list at that index for the key. If the key is found, the function should return the value; otherwise, it should return a sentinel value indicating that the key was not found.  
+```
+char *get(hash_table *ht, char *key) {
+    int index = hash(key, ht->size);
+    linked_list *node = ht->array[index];
+
+    while (node != NULL) {
+        if (strcmp(node->key, key) == 0) {
+            return node->value;
+        }
+        node = node->next;
+    }
+
+    // Key not found
     return NULL;
 }
 
 ```  
-### 9. PRINT HASH TABLE   
+
+### 7. REMOVE FUNCTION IMPLEMENTATION  
+Implement a function to remove a key-value pair from the hash table. This function should use the hash function to determine the index in the array and then search the linked list at that index for the key. If the key is found, the function should remove the node from the linked list and free the memory.  
 ```
-void print_table(HashTable* table) {
-    printf("\nHash Table\n-------------------\n");
-    for (int i=0; i<table->size; i++) {
-        if (table->items[i]) {
-            printf("Index:%d, Key:%s, Value:%s\n", i, table->items[i]->key, table->items[i]->value);
+void remove_key(hash_table *ht, char *key) {
+    int index = hash(key, ht->size);
+    linked_list *node = ht->array[index];
+    linked_list *prev = NULL;
+
+    while (node != NULL) {
+        if (strcmp(node->key, key) == 0) {
+            if (prev == NULL) {
+                ht->array[index] = node->next;
+            } else {
+                prev->next = node->next;
+            }
+            free(node->key);
+            free(node->value);
+            free(node);
+            return;
         }
+        prev = node;
+        node = node->next;
     }
-    printf("-------------------\n\n");
 }
-
 ```  
-### 10. HANDLE COLLISSIONS  
-There are different ways through which a collision can be resolved.  
-We will look a Separate `Chaining` which aims to create independent chains for all items that have the same hash index.  
-We will create these chains using Linked lists.  
-When there is a collision, we will add the items that collide on the same index on an `overflow Bucket List`. Thus we will not have to delete any existing records on our hash table.  
-Due to linked lists having `O(n)` time complexity for insertion, searching and deletion, in case of a collision, we will have a worst case access time of `O(n)`. The advantage of this method is that it is a good choice if your hash table has a low capacity. 
-
-### 11. DELETE FROM HASH TABLE  
-The method is similar to insertion  
-Algorithm:  
-- Compute the hash index and get the item
-- if it's NULL, we don't need to do anything.  
-- otherwise compare keys and if there is no collision chain for that index, remove the item from the table.  
-- if a collision chain exists, remove the element and shift the links accordingly  
-
-
+-The first line of the function calculates the index in the array where the key-value pair is stored using the hash function.  
+-The second line initializes a pointer `node` to the first node in the linked list at that index.  
+-The third line initializes a pointer `prev` to `NULL`. `prev` will be used to keep track of the previous node while iterating through the linked list.  
+-The while loop iterates through the linked list until `node` becomes `NULL`, which indicates that the end of the list has been reached.  
+-The if statement checks if the current node's key matches the key we are searching for.
