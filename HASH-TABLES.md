@@ -15,6 +15,13 @@ Any hash table implementation has the following components:
 
 
 Here is a step-by-step implementation of a hash table with chaining in C:  
+### 0. HEADER FILES  
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+``` 
 ### 1. HASH TABLE STRUCTURE
 Define a structure for the hash table that includes an array of linked lists and a size variable to keep track of the number of elements in the hash table.  
 ```
