@@ -1,4 +1,4 @@
-### 0. INTRO
+### #. INTRO
 A hash table is a data structure used to store key:value pairs in a way that allows for fast insertion and retrieval(look-up) of data.  
 In C you can implement a hash table using an array of linked lists or an array of arrays.  
 Hash tables are also called `associative arrays`.  
