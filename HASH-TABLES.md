@@ -205,15 +205,15 @@ void destroy_hash_table(hash_table *ht) {
 - #### CHAINING 
 Chaining: In chaining, each slot in the hash table contains a linked list of elements that have hashed to that slot. When an element is added to the hash table and there is already an element at the slot to which it hashes, the new element is added to the end of the linked list for that slot.  
   
-- #### Open addressing:  
+- #### OPEN ADDRESSING:  
 In open addressing, all elements are stored in the hash table itself, rather than in a separate data structure like a linked list. When a collision occurs, the hash table searches for an empty slot to place the new element, rather than adding it to a linked list. There are several different probing sequences that can be used to search for an empty slot, such as linear probing, quadratic probing, and double hashing.
 
-- #### Separate chaining with red-black trees:  
+- #### SEPARATE CHAINING WITH RED-BLACK TREES:  
 This technique is similar to chaining, but it uses a self-balancing binary search tree (such as a red-black tree) instead of a linked list to store the elements in each slot. This allows for faster search and insertion times, as the time complexity for these operations is logarithmic in the number of elements in the tree.
 
-- #### Separate chaining with skip lists:  
+- #### SEPARATE CHAINING WITH SKIP LISTS:  
 This technique is also similar to chaining, but it uses a skip list instead of a linked list to store the elements in each slot. A skip list is a data structure that allows for fast search and insertion, and it has a time complexity that is logarithmic in the number of elements in the list.
 
-- #### Linear probing with backward/forward pointing:  
+- #### LINEAR PROBING WITH BACKWARD/FOWARD POINTING:  
 In this technique, the hash table is constructed as a linear array, and when a collision occurs, the new element is placed in the next available slot. To ensure that the hash table remains efficient, pointers are used to link the elements together.
 
