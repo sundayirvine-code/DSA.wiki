@@ -44,3 +44,5 @@ struct node {
   struct node *next[];
 };
 ```
+- Doubly Circular list: The circular doubly linked list does not contain null in the previous field of the first node. 
+![doubly circular](https://user-images.githubusercontent.com/86722164/211439080-e3a27af2-e751-48c8-984e-541e2077ea47.PNG)
