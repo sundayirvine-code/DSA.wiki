@@ -177,4 +177,9 @@ struct node *get_node_at_position(struct node *head, int position) {
 
 ```
 
-- Sorting the list: There are several algorithms that can be used to sort the elements of a linked list, such as merge sort and quick sort. These algorithms work by rearranging the pointers between nodes to put the elements in the desired order.
+- Sorting the list: There are several algorithms that can be used to sort the elements of a linked list, such as merge sort and quick sort. These algorithms work by rearranging the pointers between nodes to put the elements in the desired order.  
+
+### 4. COMPLEXITY ANALYSIS 
+- Time complexity: Linked lists have a constant time complexity for inserting and deleting elements, as these operations only require adjusting the pointers of the neighboring nodes. However, linked lists have a linear time complexity for searching and accessing elements, as these operations require traversing the list from the beginning.
+
+- Space complexity: Linked lists have a space complexity of O(n) for storing n elements, as each element requires its own node in the list.
