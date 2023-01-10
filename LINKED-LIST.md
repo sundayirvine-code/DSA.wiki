@@ -18,7 +18,10 @@ struct node {
   int data;
   struct node *next;
 };
-```    
+```   
+ 
+![singly](https://user-images.githubusercontent.com/86722164/211438473-3f46a7f8-b61f-4c60-b724-db3d433dfe5f.PNG)
+
 - Doubly linked list: In a doubly linked list, each node contains two pointers: one pointing to the previous node in the list, and one pointing to the next node. This allows for traversal in both directions (forward and backward). The first node in the list has a previous null pointer while the last node has a next null pointer.  
 ```
 struct node {
@@ -27,7 +30,13 @@ struct node {
   struct node *next;
 };
 ```  
-- Circular linked list: A circular linked list is a variation of the singly linked list, in which the last node's next pointer points back to the first node in the list. This creates a circular structure, with no clear beginning or end.
+  
+![doubly](https://user-images.githubusercontent.com/86722164/211438542-77f8faff-b3cd-420b-9f5f-70da0a4545a6.PNG)
+
+- Circular linked list: A circular linked list is a variation of the singly linked list, in which the last node's next pointer points back to the first node in the list. This creates a circular structure, with no clear beginning or end. 
+
+![circular](https://user-images.githubusercontent.com/86722164/211438570-f18f504d-844b-414d-853b-6a2a947e75c7.PNG)
+
 - Multilinked list: In a multilinked list, each node can have more than two pointers, allowing it to point to multiple other nodes in the list. This can be useful for certain applications, such as representing graphs or tree structures.  
 ```
 struct node {
