@@ -187,8 +187,10 @@ struct node *get_node_at_position(struct node *head, int position) {
 ## SOLVED PROBLEMS
 ### 1. DETECT A LOOP
 To detect a loop in a linked list, we use `Floyd's cycle detection` algorithm.  
-It uses two pointers one moving twice as fast as the other one. The faster one is called the `fast` pointer and the other one is called the `slow` pointer.
+It uses two pointers one moving twice as fast as the other one. The faster one is called the `fast` pointer and the other one is called the `slow` pointer.  
+
 ![loop](https://user-images.githubusercontent.com/86722164/211680511-b6fbdf64-49e4-4515-9f00-1ea558932f63.PNG)   
+
 ALGORITHM  
 - Traverse linked list using two pointers.`fast` and `slow`  
 - Move the `slow` pointer by one and the `fast` pointer by two.
@@ -267,10 +269,10 @@ int countNodesinLoop(struct Node* list)
     /* Return 0 to indicate that there is no loop*/
     return 0;
 }
-
+```
 ### 3. DETECT AND REMOVE LOOP
 ALGORITHM
-- detect loop using Floyd's cycle detection algorihm
+- detect loop using Floyd's cycle detection algorithm
 - count the number of nodes in the loop. This give the integer k.
 - fix a pointer to the head and another to the k<sup>th</sup> node.
 - move both pointers at he same pace till they meet at the loop starting node.
