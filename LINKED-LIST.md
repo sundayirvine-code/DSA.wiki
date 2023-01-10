@@ -183,3 +183,36 @@ struct node *get_node_at_position(struct node *head, int position) {
 - Time complexity: Linked lists have a constant time complexity for inserting and deleting elements, as these operations only require adjusting the pointers of the neighboring nodes. However, linked lists have a linear time complexity for searching and accessing elements, as these operations require traversing the list from the beginning.
 
 - Space complexity: Linked lists have a space complexity of O(n) for storing n elements, as each element requires its own node in the list.
+
+## SOLVED PROBLEMS
+### 1. DETECT A LOOP
+To detect a loop in a linked list, we use `Floyd's cycle detection` algorithm.  
+It uses two pointers one moving twice as fast as the other one. The faster one is called the `fast` pointer and the other one is called the `slow` pointer.
+![loop](https://user-images.githubusercontent.com/86722164/211680511-b6fbdf64-49e4-4515-9f00-1ea558932f63.PNG)   
+ALGORITHM  
+- Traverse linked list using two pointers.`fast` and `slow`  
+- Move the `slow` pointer by one and the `fast` pointer by two.
+- If these pointers meet at the same node then there is a loop. If pointers do not meet then the linked list doesn’t have a loop.
+```
+/* Link list node */
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+int detectLoop(struct Node* head)
+{
+    struct Node *slow = head, *fast = head;
+  
+    while (slow && fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) {
+            return 1;
+        }
+    }
+    return 0;
+}
+```
+Time complexity: `O(N)`, Only one traversal of the loop is needed.
+Auxiliary Space: `O(1)`.
