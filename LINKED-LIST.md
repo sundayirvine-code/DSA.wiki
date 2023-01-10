@@ -66,7 +66,7 @@ struct node {
   struct node *next;
 };
 
-void insert_node(struct node **head, int data) {
+void insert_node_at_position(struct node **head, int data, int position) {
   // Create a new node with the given data
   struct node *new_node = malloc(sizeof(struct node));
   new_node->data = data;
@@ -78,15 +78,30 @@ void insert_node(struct node **head, int data) {
     return;
   }
 
-  // Otherwise, find the last node in the list
+  // If the position is 0, insert the new node at the head of the list
+  if (position == 0) {
+    new_node->next = *head;
+    *head = new_node;
+    return;
+  }
+
+  // Otherwise, find the node at the given position
   struct node *current = *head;
-  while (current->next != NULL) {
+  int i;
+  for (i = 0; i < position - 1 && current->next != NULL; i++) {
     current = current->next;
   }
 
-  // Append the new node to the end of the list
-  current->next = new_node;
+  // If the position is valid, insert the new node
+  if (current->next != NULL) {
+    new_node->next = current->next;
+    current->next = new_node;
+  } else {
+    // Otherwise, append the new node to the end of the list
+    current->next = new_node;
+  }
 }
+
 ```
 
 - Removing an element: To remove an element from a linked list, you must adjust the pointers of the neighboring nodes to remove the node from the list, and then free the memory occupied by the node.  
@@ -95,33 +110,36 @@ struct node {
   int data;
   struct node *next;
 };
-void remove_node(struct node **head, int data) {
+
+void remove_node_at_position(struct node **head, int position) {
   // If the list is empty, do nothing
   if (*head == NULL) {
     return;
   }
 
-  // Special case: If the head of the list contains the element, remove it
-  if ((*head)->data == data) {
+  // Special case: If the head of the list is being removed, update the head
+  if (position == 0) {
     struct node *temp = *head;
     *head = (*head)->next;
     free(temp);
     return;
   }
 
-  // Otherwise, search the list for the element
+  // Otherwise, find the node at the given position
   struct node *current = *head;
-  while (current->next != NULL && current->next->data != data) {
+  int i;
+  for (i = 0; i < position - 1 && current->next != NULL; i++) {
     current = current->next;
   }
 
-  // If the element was found, remove it
+  // If the position is valid, remove the node
   if (current->next != NULL) {
     struct node *temp = current->next;
     current->next = temp->next;
     free(temp);
   }
 }
+
 ```
 - Traversing the list: To traverse a linked list, you can start at the head of the list and follow the pointers to each successive node until you reach the end of the list (indicated by a null pointer).  
 ```
@@ -136,13 +154,27 @@ void traverse_list(struct node *head) {
 ```
 - Searching the list: To search a linked list for a particular element, you can start at the head of the list and follow the pointers until you find the desired element or reach the end of the list.
 ```
-struct node *search_list(struct node *head, int data) {
+struct node *get_node_at_position(struct node *head, int position) {
+  // If the list is empty, return NULL
+  if (head == NULL) {
+    return NULL;
+  }
+
+  // Search the list for the node at the given position
   struct node *current = head;
-  while (current != NULL && current->data != data) {
+  int i;
+  for (i = 0; i < position && current->next != NULL; i++) {
     current = current->next;
   }
-  return current;
+
+  // If the position is valid, return the node
+  if (i == position) {
+    return current;
+  } else {
+    return NULL;
+  }
 }
+
 ```
 
 - Sorting the list: There are several algorithms that can be used to sort the elements of a linked list, such as merge sort and quick sort. These algorithms work by rearranging the pointers between nodes to put the elements in the desired order.
