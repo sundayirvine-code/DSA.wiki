@@ -56,4 +56,15 @@ struct node {
 
 - Implementing graph data structures: Linked lists can be used to represent the edges in a graph, with each node in the list representing a vertex in the graph and the edges represented by pointers between nodes.
 
-- Implementing sparse matrices: Linked lists can be used to store large, sparse matrices (matrices with a large number of zero elements) efficiently. In this case, each node in the linked list represents a non-zero element in the matrix, with the row and column indices stored in the data fields of the node.
+- Implementing sparse matrices: Linked lists can be used to store large, sparse matrices (matrices with a large number of zero elements) efficiently. In this case, each node in the linked list represents a non-zero element in the matrix, with the row and column indices stored in the data fields of the node.  
+
+### 3. BASIC OPERATIONS
+- Inserting an element: To insert a new element into a linked list, you must first create a new node to store the element, and then adjust the pointers of the neighboring nodes to include the new node in the list.
+
+- Removing an element: To remove an element from a linked list, you must adjust the pointers of the neighboring nodes to remove the node from the list, and then free the memory occupied by the node.
+
+- Traversing the list: To traverse a linked list, you can start at the head of the list and follow the pointers to each successive node until you reach the end of the list (indicated by a null pointer).
+
+- Searching the list: To search a linked list for a particular element, you can start at the head of the list and follow the pointers until you find the desired element or reach the end of the list.
+
+- Sorting the list: There are several algorithms that can be used to sort the elements of a linked list, such as merge sort and quick sort. These algorithms work by rearranging the pointers between nodes to put the elements in the desired order.
