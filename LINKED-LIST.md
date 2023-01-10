@@ -45,4 +45,15 @@ struct node {
 };
 ```
 - Doubly Circular list: The circular doubly linked list does not contain null in the previous field of the first node. 
-![doubly circular](https://user-images.githubusercontent.com/86722164/211439080-e3a27af2-e751-48c8-984e-541e2077ea47.PNG)
+![doubly circular](https://user-images.githubusercontent.com/86722164/211439080-e3a27af2-e751-48c8-984e-541e2077ea47.PNG)  
+
+### 2. APPLICATIONS OF LINKED LISTS  
+- Implementing stacks: Linked lists can be used to implement stack data structures, which support push and pop operations. The top of the stack is the head of the linked list, and new elements are added to the head of the list.
+
+- Implementing queues: Linked lists can also be used to implement queue data structures, which support enqueue and dequeue operations. New elements are added to the tail of the linked list, and the head of the list represents the front of the queue.
+
+- Storing data in dynamic data structures: Linked lists are useful for storing data in data structures that need to be resized dynamically, as elements can be added or removed from the list without the need to move other elements.
+
+- Implementing graph data structures: Linked lists can be used to represent the edges in a graph, with each node in the list representing a vertex in the graph and the edges represented by pointers between nodes.
+
+- Implementing sparse matrices: Linked lists can be used to store large, sparse matrices (matrices with a large number of zero elements) efficiently. In this case, each node in the linked list represents a non-zero element in the matrix, with the row and column indices stored in the data fields of the node.
