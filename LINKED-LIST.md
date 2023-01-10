@@ -59,12 +59,90 @@ struct node {
 - Implementing sparse matrices: Linked lists can be used to store large, sparse matrices (matrices with a large number of zero elements) efficiently. In this case, each node in the linked list represents a non-zero element in the matrix, with the row and column indices stored in the data fields of the node.  
 
 ### 3. BASIC OPERATIONS
-- Inserting an element: To insert a new element into a linked list, you must first create a new node to store the element, and then adjust the pointers of the neighboring nodes to include the new node in the list.
+- Inserting an element: To insert a new element into a linked list, you must first create a new node to store the element, and then adjust the pointers of the neighboring nodes to include the new node in the list.  
+```
+struct node {
+  int data;
+  struct node *next;
+};
 
-- Removing an element: To remove an element from a linked list, you must adjust the pointers of the neighboring nodes to remove the node from the list, and then free the memory occupied by the node.
+void insert_node(struct node **head, int data) {
+  // Create a new node with the given data
+  struct node *new_node = malloc(sizeof(struct node));
+  new_node->data = data;
+  new_node->next = NULL;
 
-- Traversing the list: To traverse a linked list, you can start at the head of the list and follow the pointers to each successive node until you reach the end of the list (indicated by a null pointer).
+  // If the list is empty, set the new node as the head
+  if (*head == NULL) {
+    *head = new_node;
+    return;
+  }
 
+  // Otherwise, find the last node in the list
+  struct node *current = *head;
+  while (current->next != NULL) {
+    current = current->next;
+  }
+
+  // Append the new node to the end of the list
+  current->next = new_node;
+}
+```
+
+- Removing an element: To remove an element from a linked list, you must adjust the pointers of the neighboring nodes to remove the node from the list, and then free the memory occupied by the node.  
+```
+struct node {
+  int data;
+  struct node *next;
+};
+void remove_node(struct node **head, int data) {
+  // If the list is empty, do nothing
+  if (*head == NULL) {
+    return;
+  }
+
+  // Special case: If the head of the list contains the element, remove it
+  if ((*head)->data == data) {
+    struct node *temp = *head;
+    *head = (*head)->next;
+    free(temp);
+    return;
+  }
+
+  // Otherwise, search the list for the element
+  struct node *current = *head;
+  while (current->next != NULL && current->next->data != data) {
+    current = current->next;
+  }
+
+  // If the element was found, remove it
+  if (current->next != NULL) {
+    struct node *temp = current->next;
+    current->next = temp->next;
+    free(temp);
+  }
+}
+```
+- Traversing the list: To traverse a linked list, you can start at the head of the list and follow the pointers to each successive node until you reach the end of the list (indicated by a null pointer).  
+```
+void traverse_list(struct node *head) {
+  struct node *current = head;
+  while (current != NULL) {
+    printf("%d ", current->data);
+    current = current->next;
+  }
+  printf("\n");
+}
+```
 - Searching the list: To search a linked list for a particular element, you can start at the head of the list and follow the pointers until you find the desired element or reach the end of the list.
+```
+struct node *search_list(struct node *head, int data) {
+  struct node *current = head;
+  while (current != NULL && current->data != data) {
+    current = current->next;
+  }
+  return current;
+}
+```
 
 - Sorting the list: There are several algorithms that can be used to sort the elements of a linked list, such as merge sort and quick sort. These algorithms work by rearranging the pointers between nodes to put the elements in the desired order.
