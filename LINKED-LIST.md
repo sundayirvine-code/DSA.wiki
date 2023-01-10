@@ -216,3 +216,55 @@ int detectLoop(struct Node* head)
 ```
 Time complexity: `O(N)`, Only one traversal of the loop is needed.
 Auxiliary Space: `O(1)`.
+
+### 2. FIND LENGTH OF LOOP
+Given the head of a linked list. The task is to find if a loop exists in the linked list if yes then return the length of the loop in the linked list else return 0.  
+ALGORITHM
+- Find common point using Floyd's Cycle Detection algorithm which terminates when `fast` and `slow` pointers meet. This common point is one of the loop nodes
+- Store this common point in a temporary variable `temp`
+- keep a counter starting at 0 `count = 0`
+- traverse the linked list until the same node is reached again. increase the count each time you move to the next node.
+- print count as the length of the loop
+```
+#include <stdio.h>
+#include <stdlib.h>
+ 
+/* Link list node */
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+// Returns count of nodes present in loop.
+int countNodes(struct Node* n)
+{
+    int res = 1;
+    struct Node* temp = n;
+    while (temp->next != n) {
+        res++;
+        temp = temp->next;
+    }
+    return res;
+}
+
+/* This function detects and counts loop
+   nodes in the list. If loop is not there
+   then returns 0 */
+int countNodesinLoop(struct Node* list)
+{
+    struct Node *slow_p = list, *fast_p = list;
+ 
+    while (slow_p && fast_p && fast_p->next) {
+        slow_p = slow_p->next;
+        fast_p = fast_p->next->next;
+ 
+        /* If slow_p and fast_p meet at some point
+           then there is a loop */
+        if (slow_p == fast_p)
+            return countNodes(slow_p);
+    }
+ 
+    /* Return 0 to indicate that there is no loop*/
+    return 0;
+}
+
