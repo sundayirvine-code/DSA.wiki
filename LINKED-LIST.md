@@ -274,9 +274,11 @@ int countNodesinLoop(struct Node* list)
 ALGORITHM
 - detect loop using Floyd's cycle detection algorithm
 - count the number of nodes in the loop. This give the integer k.
-- fix a pointer to the head and another to the k<sup>th</sup> node.
+- fix both pointers to the head
+- retain one pointer to the head and move the other to the k<sup>th</sup> node.
 - move both pointers at he same pace till they meet at the loop starting node.
-- get a pointer to the last node of the loop and make the next field NULL
+- move one of the pointers to the node just before the loop starting node
+- set this pointer's next field to NULL
 ```
 /* Link list node */
 struct Node {
@@ -284,68 +286,59 @@ struct Node {
     struct Node* next;
 };
 
-/* Function to remove loop.
- loop_node --> Pointer to one of the loop nodes
- head -->  Pointer to the start node of the linked list */
-void removeLoop(struct Node* loop_node, struct Node* head)
+void removeLoop(Node* head)
 {
-    struct Node* ptr1 = loop_node;
-    struct Node* ptr2 = loop_node;
-  
-    // Count the number of nodes in loop
-    unsigned int k = 1, i;
-    while (ptr1->next != ptr2) {
-        ptr1 = ptr1->next;
-        k++;
-    }
-  
-    // Fix one pointer to head
-    ptr1 = head;
-  
-    // And the other pointer to k nodes after head
-    ptr2 = head;
-    for (i = 0; i < k; i++)
-        ptr2 = ptr2->next;
-  
-    /*  Move both pointers at the same pace,
-      they will meet at loop starting node */
-    while (ptr2 != ptr1) {
-        ptr1 = ptr1->next;
-        ptr2 = ptr2->next;
-    }
-  
-    // Get pointer to the last node
-    while (ptr2->next != ptr1)
-        ptr2 = ptr2->next;
-  
-    /* Set the next node of the loop ending node
-      to fix the loop */
-    ptr2->next = NULL;
-}
-
-/* This function detects and removes loop in the list
-  If loop was there in the list then it returns 1,
-  otherwise returns 0 */
-int detectAndRemoveLoop(struct Node* list)
-{
-    struct Node *slow_p = list, *fast_p = list;
-  
-    // Iterate and find if loop exists or not
-    while (slow_p && fast_p && fast_p->next) {
-        slow_p = slow_p->next;
-        fast_p = fast_p->next->next;
-  
-        /* If slow_p and fast_p meet at some point then there
-           is a loop */
-        if (slow_p == fast_p) {
-            removeLoop(slow_p, list);
-  
-            /* Return 1 to indicate that loop is found */
-            return 1;
+    //detect loop
+    struct Node *fast, *slow;
+    fast = head;
+    slow = head;
+    
+    while(slow && fast && fast -> next)
+    {
+        slow = slow -> next;
+        fast = fast -> next -> next;
+        if (fast == slow)
+        {
+            break;
         }
     }
-  
-    /* Return 0 to indicate that there is no loop*/
-    return 0;
+    if(fast != slow)
+    {
+        return;
+    }
+    
+    // count nodes
+    int k = 1;
+    while (fast -> next != slow)
+    {
+        fast = fast -> next;
+        k++;
+    }
+    
+    //reset pointers
+    slow = head;
+    fast = head;
+    
+    //move fast to kth node
+    for (int i = 0; i < k; i++ )
+    {
+        fast = fast -> next;
+    }
+    
+    // move both to loop stating node
+    while (fast != slow)
+    {
+        fast = fast -> next;
+        slow = slow -> next;
+    }
+    
+    // move fast to node before loop starting node
+    while (fast -> next != slow)
+    {
+        fast = fast -> next;
+    }
+    //detach
+    fast -> next = NULL;
+    return;
 }
 ```
