@@ -302,6 +302,7 @@ void removeLoop(Node* head)
             break;
         }
     }
+    // no loop detected
     if(fast != slow)
     {
         return;
