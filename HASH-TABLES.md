@@ -217,3 +217,33 @@ This technique is also similar to chaining, but it uses a skip list instead of a
 - #### LINEAR PROBING WITH BACKWARD/FOWARD POINTING:  
 In this technique, the hash table is constructed as a linear array, and when a collision occurs, the new element is placed in the next available slot. To ensure that the hash table remains efficient, pointers are used to link the elements together.
 
+### 10. PYTHON DICTIONARIES  
+In Python, a dictionary is a collection of key-value pairs, where each key is unique. Dictionaries are defined using curly braces {} and are accessed using square brackets [].   
+Example:  
+```
+ my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+print(my_dict['key1']) # Output: 'value1'
+```  
+
+In Python, dictionaries are implemented as a hash table. 
+The keys of a dictionary must be immutable and hashable, which means that the keys must be able to be hashed (i.e., the hash function must return the same value for the same key) and must not change while they are being used as keys in the dictionary. This is why lists and dictionaries can't be keys of a dictionary, but tuples can.  
+Python uses a technique called `open addressing` to resolve collisions, which occur when two or more keys have the same hash value. When a collision occurs, the system looks for the next empty slot in the hash table and stores the key-value pair there. This process is called `probing`.  
+In python, the built-in hash function is used to compute the hash value for the keys, which is an integer. However, the actual algorithm used by the built-in hash function is an implementation detail and may change between different versions of Python or even between different runs of the same version of Python.
+
+#### DICTIONARY METHODS
+Here is a list of some of the most commonly used methods for dictionaries in Python:
+
+- `dict.clear()`: Removes all items from the dictionary.
+- `dict.copy()`: Returns a shallow copy of the dictionary.
+- `dict.fromkeys(iterable, value)`: Returns a new dictionary with keys from the iterable and values set to the specified value.
+- `dict.get(key, default)`: Returns the value for the specified key, or a default value if the key is not found.
+- `dict.items()`: Returns a view object that displays a list of the dictionary's key-value pairs in the form of tuples.
+- `dict.keys()`: Returns a view object that displays a list of the dictionary's keys.
+- `dict.pop(key, default)`: Removes the specified key and returns its value, or returns a default value if the key is not found.
+- `dict.popitem()`: Removes and returns an arbitrary key-value pair from the dictionary.
+- `dict.setdefault(key, default)`: Returns the value for the specified key, or sets and returns a default value if the key is not found.
+- `dict.update(other)`: Merges the contents of another dictionary into the current dictionary, overwriting any existing keys.
+- `dict.values()`: Returns a view object that displays a list of the dictionary's values.  
+
+Note that these methods are available on any instance of a dictionary.  
+Also, remember that python dictionaries are mutable so that any methods that change the state of the dictionary will change the original dictionary and not a copy of it.
