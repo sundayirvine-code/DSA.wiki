@@ -323,5 +323,12 @@ Here is a list of some of the most commonly used methods for dictionaries in Pyt
 
 - `dict.values()`: Returns a view object that displays a list of the dictionary's values.  
 
+   ```
+   my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+   values_view = my_dict.values()
+   values = list(values_view)
+   print(values) # Output: ['value1', 'value2', 'value3']
+   ```  
+
 Note that these methods are available on any instance of a dictionary.  
 Also, remember that python dictionaries are mutable so that any methods that change the state of the dictionary will change the original dictionary and not a copy of it.
