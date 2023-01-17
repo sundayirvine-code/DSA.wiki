@@ -234,13 +234,56 @@ In python, the built-in hash function is used to compute the hash value for the 
 Here is a list of some of the most commonly used methods for dictionaries in Python:
 
 - `dict.clear()`: Removes all items from the dictionary.
-- `dict.copy()`: Returns a shallow copy of the dictionary.
-- `dict.fromkeys(iterable, value)`: Returns a new dictionary with keys from the iterable and values set to the specified value.
-- `dict.get(key, default)`: Returns the value for the specified key, or a default value if the key is not found.
-- `dict.items()`: Returns a view object that displays a list of the dictionary's key-value pairs in the form of tuples.
-- `dict.keys()`: Returns a view object that displays a list of the dictionary's keys.
-- `dict.pop(key, default)`: Removes the specified key and returns its value, or returns a default value if the key is not found.
-- `dict.popitem()`: Removes and returns an arbitrary key-value pair from the dictionary.
+   ```
+   my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+   my_dict.clear()
+   print(my_dict) # Output: {}
+   ```
+- `dict.copy()`: Returns a shallow copy of the dictionary.  
+   ```
+   my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+my_dict_copy = my_dict.copy()
+my_dict['key4'] = 'value4'
+print(my_dict) # Output: {'key1': 'value1', 'key2': 'value2', 'key3': 'value3', 'key4': 'value4'}
+print(my_dict_copy) # Output: {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+```
+- `dict.fromkeys(iterable, value)`: Returns a new dictionary with keys from the iterable and values set to the specified value.  
+```
+keys = ['key1', 'key2', 'key3']
+my_dict = dict.fromkeys(keys, 'value')
+print(my_dict) # Output: {'key1': 'value', 'key2': 'value', 'key3': 'value'}
+```
+- `dict.get(key, default)`: Returns the value for the specified key, or a default value if the key is not found.  
+```
+my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+value = my_dict.get('key4', 'default_value')
+print(value) # Output: 'default_value'
+```
+- `dict.items()`: Returns a view object that displays a list of the dictionary's key-value pairs in the form of tuples.  
+```
+my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+items = my_dict.items()
+print(items) # Output: dict_items([('key1', 'value1'), ('key2', 'value2'), ('key3', 'value3')])
+```
+- `dict.keys()`: Returns a view object that displays a list of the dictionary's keys.   
+```
+my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+keys = my_dict.keys()
+print(keys) # Output: dict_keys(['key1', 'key2', 'key3'])
+```
+- `dict.pop(key, default)`: Removes the specified key and returns its value, or returns a default value if the key is not found.   
+```
+my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+keys = my_dict.keys()
+print(keys) # Output: dict_keys(['key1', 'key2', 'key3'])
+```
+- `dict.popitem()`: Removes and returns an arbitrary key-value pair from the dictionary.  
+```
+my_dict = {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+item = my_dict.popitem()
+print(item) # Output: ('key3', 'value3')
+print(my_dict)
+```
 - `dict.setdefault(key, default)`: Returns the value for the specified key, or sets and returns a default value if the key is not found.
 - `dict.update(other)`: Merges the contents of another dictionary into the current dictionary, overwriting any existing keys.
 - `dict.values()`: Returns a view object that displays a list of the dictionary's values.  
