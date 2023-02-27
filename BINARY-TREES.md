@@ -49,18 +49,18 @@ The nodes in a binary tree are organized into levels, where the root node is at 
 
 
 ### PROPERTIES
-- Maximum number of nodes at a level: Given a binary tree of height h, 
-  the maximum number of nodes that can be present at any level i is 
-  2^i.
-- Maximum number of nodes in a binary tree: A binary tree of height h 
-  can have at most 2^(h+1) - 1 nodes.
-- Minimum number of nodes in a binary tree: A binary tree of height h 
-  can have at least h+1 nodes.
+- Maximum number of nodes at a level: Given a binary tree of height 
+  `h`, the maximum number of nodes that can be present at any level 
+  `i` is `2^i`.
+- Maximum number of nodes in a binary tree: A binary tree of height 
+  `h` can have at most `2^(h+1) - 1` nodes.
+- Minimum number of nodes in a binary tree: A binary tree of height 
+  `h` can have at least h+1 nodes.
 - The height of a binary tree: The height of a binary tree is the 
   number of edges in the longest path from the root node to any leaf 
   node. The height of an empty tree is -1.
 - Maximum possible height of a binary tree with n nodes: A binary tree 
-  with n nodes has a maximum possible height of n-1.
+  with `n` nodes has a maximum possible height of `n-1`.
 - Number of nodes in a binary tree: The number of nodes in a binary 
   tree is the sum of the number of nodes in its left and right 
   subtrees, plus one for the root node.
@@ -83,9 +83,11 @@ The nodes in a binary tree are organized into levels, where the root node is at 
   one.  
 
 ### STORAGE METHODS
-Array-based representation: In this method, the nodes of the binary tree are stored in an array in level order traversal. If a node has index `i`, its left child has index `2i+1`, and its right child has index `2i+2`. This method has the advantage of being very space-efficient, but it is difficult to perform operations such as inserting or deleting nodes.
+`Array-based representation`:  
+In this method, the nodes of the binary tree are stored in an array in level order traversal. If a node has index `i`, its left child has index `2i+1`, and its right child has index `2i+2`. This method has the advantage of being very space-efficient, but it is difficult to perform operations such as inserting or deleting nodes.
 
-Linked list-based representation: In this method, each node of the binary tree is represented as a struct with three fields: a data field, a left child pointer, and a right child pointer. This method is easy to implement and allows for efficient insertion and deletion of nodes, but it requires more memory than the array-based representation.  
+`Linked list-based representation`:  
+In this method, each node of the binary tree is represented as a struct with three fields: a data field, a left child pointer, and a right child pointer. This method is easy to implement and allows for efficient insertion and deletion of nodes, but it requires more memory than the array-based representation.  
 
 ```C
 struct node {
@@ -95,11 +97,14 @@ struct node {
 };
 ```
 
-Parent pointer-based representation: In this method, each node of the binary tree is represented as a struct with three fields: a data field, a left child pointer, and a parent pointer. The parent pointer points to the node's parent. This method allows for efficient traversal of the tree in both directions, but it requires more memory than the linked list-based representation.
+`Parent pointer-based representation`:  
+In this method, each node of the binary tree is represented as a struct with three fields: a data field, a left child pointer, and a parent pointer. The parent pointer points to the node's parent. This method allows for efficient traversal of the tree in both directions, but it requires more memory than the linked list-based representation.
 
-Implicit tree representation: In this method, the binary tree is represented as a linear array, where the left child of a node at index `i` is at index `2i+1`, and the right child is at index `2i+2`. Nodes that do not exist in the binary tree are represented as null values. This method is similar to the array-based representation but uses less memory by not storing null nodes.
+`Implicit tree representation`:  
+In this method, the binary tree is represented as a linear array, where the left child of a node at index `i` is at index `2i+1`, and the right child is at index `2i+2`. Nodes that do not exist in the binary tree are represented as null values. This method is similar to the array-based representation but uses less memory by not storing null nodes.
 
-Heap-based representation: In this method, the binary tree is represented as a complete binary tree, where each node contains a value greater than or equal to its children. This method is often used for implementing priority queues and allows for efficient insertion and deletion of nodes.  
+`Heap-based representation`:  
+In this method, the binary tree is represented as a complete binary tree, where each node contains a value greater than or equal to its children. This method is often used for implementing priority queues and allows for efficient insertion and deletion of nodes.  
 
 ### BASIC OPERATIONS
 `Traversal`:  
@@ -237,6 +242,8 @@ else
 end if      
 ```  
 
+##### Code  
+
 ```c
 struct node* search(int data) {
    struct node *current = root;
@@ -313,7 +320,7 @@ void post_order_traversal(struct node* root) {
 
 ### PYTHON
 
-``Python
+```Python
 # Tree traversal in Python
 
 class Node:
