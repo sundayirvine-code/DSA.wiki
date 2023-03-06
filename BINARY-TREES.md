@@ -289,6 +289,7 @@ void pre_order_traversal(struct node* root) {
 ```  
 
 ##### In-order
+###### Recursion
 - First, visit all the nodes in the left subtree
 - Then the root node
 - Visit all the nodes in the right subtree
@@ -301,7 +302,49 @@ void inorder_traversal(struct node* root) {
       inorder_traversal(root->rightChild);
    }
 }
+```   
+###### Using Stack
+###### Algorithm
+- create an empty stack
+- Initialize the current node as root
+- Push the current node to stack and update current = current->left 
+  until current is NULL
+- If current is NULL and stack is not empty
+  - pop the top item from stack
+  - print the popped item and set current = popped_item->right
+  - go to step 3
+- If current is NULL and stack is empty, then we are done.   
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#define MAX_SIZE 100
+
+struct node {
+    int data;
+    struct node* leftChild;
+    struct node* rightChild;
+};
+
+void inorder_traversal(struct node* root) {
+    struct node* stack[MAX_SIZE];
+    int top = -1;
+    struct node* current = root;
+
+    while (current != NULL || top != -1) {
+        while (current != NULL) {
+            stack[++top] = current;
+            current = current->leftChild;
+        }
+
+        current = stack[top--];
+        printf("%d ", current->data);
+
+        current = current->rightChild;
+    }
+}
 ```  
+
 
 ##### Post-order
 - Visit all the nodes in the left subtree
@@ -317,6 +360,18 @@ void post_order_traversal(struct node* root) {
    }
 }
 ```  
+
+##### Level-order Traversal
+Reading the data of a tree by moving in a level by level fashion.  
+###### Algorithm
+- create an empty queue
+- Initialize a temp_node = root
+- Loop as long as temp_node is not NULL
+  - print temp_node->data
+  - Enqueue temp_node's children starting with left then right
+  - Dequeue a node from our queue and assign its value to temp_node  
+
+```
 
 ### PYTHON
 
