@@ -209,7 +209,6 @@ struct node *get_node_at_position(struct node *head, int position) {
 
 ## SOLVED PROBLEMS
 
-***
 
 ### 1. DETECT A LOOP
 To detect a loop in a linked list, we use `Floyd's cycle detection` algorithm.  
