@@ -183,7 +183,48 @@ set2 = {3, 4, 5}
 union_set = set1 | set2
 intersection_set = set1 & set2
 difference_set = set1 - set2
-```
+```   
+
+### Set Comparison:
+You can use comparison operators like `== (equality)` and `!= (inequality)` to compare sets.  
+
+```python
+set1 = {1, 2, 3}
+set2 = {3, 2, 1}
+are_equal = set1 == set2  # True
+not_equal = set1 != set2  # False 
+```  
+
+### Subset:
+You can use the `issubset()` method to check if one set is a subset of another set. It returns True if the set on which the method is called is a subset of the specified set, and False otherwise.  
+
+```python
+set1 = {1, 2, 3}
+set2 = {1, 2, 3, 4, 5}
+result = set1.issubset(set2)  # True (set1 is a subset of set2)
+```  
+In this example, set1 is a subset of set2 because all elements of set1 are present in set2.
+
+You can also use the `<=` operator as a shorthand for the issubset() method:  
+
+```python
+result = set1 <= set2  # True
+```  
+
+### Superset:
+To check if one set is a superset of another set (i.e., it contains all the elements of the second set), you can use the `issuperset()` method. It returns True if the set on which the method is called is a superset of the specified set, and False otherwise.
+
+```python
+set1 = {1, 2, 3, 4, 5}
+set2 = {1, 2, 3}
+result = set1.issuperset(set2)  # True (set1 is a superset of set2)
+```  
+
+You can also use the `>=` operator as a shorthand for the `issuperset()` method:  
+
+```python
+result = set1 >= set2  # True
+``` 
  
 
 
