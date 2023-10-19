@@ -111,38 +111,45 @@ You can perform various set operations to join or manipulate sets.
 Use the `union()` method to create a new set containing all items from both sets. The resulting set will exclude duplicate items.  
 
 ```Python
-set1 = {"a", "b", "c"}
-set2 = {1, 2, 3}
-set3 = set1.union(set2)
+set1 = {1, 2, 3}
+set2 = {3, 4, 5}
+union_set = set1.union(set2)
+print(union_set)  # Outputs: {1, 2, 3, 4, 5}
 ```   
 
 ### Update a Set with Another Set:
 Use the `update()` method to insert all items from one set into another. Duplicate items are excluded.  
 
 ```Python
-set1 = {"a", "b", "c"}
-set2 = {1, 2, 3}
+set1 = {1, 2, 3}
+set2 = {3, 4, 5}
 set1.update(set2)
+print(set1)  # Outputs: {1, 2, 3, 4, 5}
 ```  
 
 ### Intersection of Sets:
 Use the `intersection_update()` method to keep only the items that are present in both sets. Alternatively, the `intersection()` method returns a new set with items that are common to both sets.  
 
 ```Python
-x = {"apple", "banana", "cherry"}
-y = {"google", "microsoft", "apple"}
-x.intersection_update(y)
-z = x.intersection(y)
+set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+intersection = set1.intersection(set2)
+print(intersection)  # Outputs: {3, 4}
+
+set1.intersection_update(set2)
+print(set1)  # Outputs: {3, 4}
 ```   
 
 ### Symmetric Difference of Sets:
 Use the `symmetric_difference_update()` method to keep only elements that are not present in both sets. The `symmetric_difference()` method returns a new set with elements that are not common to both sets.  
 
 ```Python
-x = {"apple", "banana", "cherry"}
-y = {"google", "microsoft", "apple"}
-x.intersection_update(y)
-z = x.intersection(y)
+set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+sym_diff = set1.symmetric_difference(set2)
+print(sym_diff)  # Outputs: {1, 2, 5, 6}
+set1.symmetric_difference_update((set2)
+print(set1)  # Outputs: {1, 2, 5, 6}
 ```  
 
 ### Difference Between Sets:
@@ -152,8 +159,20 @@ Use the `difference()` method to Return a new set containing elements that are i
 set1 = {1, 2, 3, 4}
 set2 = {3, 4, 5, 6}
 diff = set1.difference(set2)
+print(diff)  # Outputs: {1, 2}
+
 set1.difference_update(set2)
-```    
+print(set1)  # Outputs: {1, 2}
+```      
+### Checks for Intersection:
+`isdisjoint()` Returns True if two sets have no elements in common (i.e., they are disjoint), otherwise, returns False.  
+
+```python
+set1 = {1, 2, 3}
+set2 = {4, 5, 6}
+result = set1.isdisjoint(set2)
+print(result)  # Outputs: True  
+```  
 
 ### Set Comprehensions: 
 Just like lists and dictionaries, you can use set comprehensions to create sets in a concise way.  
