@@ -89,13 +89,104 @@ thisset = {"apple", "banana", "cherry"}
 thisset.clear()
 ```  
 
-You can use the del keyword to delete the entire set, removing it from memory.  
+You can use the `del` keyword to delete the entire set, removing it from memory.  
 
 ```Python
 thisset = {"apple", "banana", "cherry"}
 del thisset
 # Attempting to print the set after deleting it will result in an error.
+```    
+### copy
+Returns a new set that is a copy of the original set  
+
+```Python
+fruits = {"apple", "banana", "cherry"}
+fruits_copy = fruits.copy()
+```  
+
+## Set Operations:
+You can perform various set operations to join or manipulate sets.  
+
+### Union of Sets:
+Use the `union()` method to create a new set containing all items from both sets. The resulting set will exclude duplicate items.  
+
+```Python
+set1 = {"a", "b", "c"}
+set2 = {1, 2, 3}
+set3 = set1.union(set2)
+```   
+
+### Update a Set with Another Set:
+Use the `update()` method to insert all items from one set into another. Duplicate items are excluded.  
+
+```Python
+set1 = {"a", "b", "c"}
+set2 = {1, 2, 3}
+set1.update(set2)
+```  
+
+### Intersection of Sets:
+Use the `intersection_update()` method to keep only the items that are present in both sets. Alternatively, the `intersection()` method returns a new set with items that are common to both sets.  
+
+```Python
+x = {"apple", "banana", "cherry"}
+y = {"google", "microsoft", "apple"}
+x.intersection_update(y)
+z = x.intersection(y)
+```   
+
+### Symmetric Difference of Sets:
+Use the `symmetric_difference_update()` method to keep only elements that are not present in both sets. The `symmetric_difference()` method returns a new set with elements that are not common to both sets.  
+
+```Python
+x = {"apple", "banana", "cherry"}
+y = {"google", "microsoft", "apple"}
+x.intersection_update(y)
+z = x.intersection(y)
+```  
+
+### Difference Between Sets:
+Use the `difference()` method to Return a new set containing elements that are in the first set but not in the second. `difference_update()` method removes the items from the set that are also in the specified set.
+
+```Python
+set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+diff = set1.difference(set2)
+set1.difference_update(set2)
+```    
+
+### Set Comprehensions: 
+Just like lists and dictionaries, you can use set comprehensions to create sets in a concise way.  
+
+```python
+my_set = {x for x in range(10) if x % 2 == 0}
+```  
+
+### Built-in Set Functions:
+`max()`: Returns the maximum element in the set.
+`min()`: Returns the minimum element in the set.
+`sum()`: Returns the sum of all elements in the set.  
+
+```python
+my_set = {1, 2, 3, 4, 5}
+max_val = max(my_set)
+min_val = min(my_set)
+sum_val = sum(my_set)
+```  
+
+### Set Operations Using Operators:
+You can use operators like `| (union)`, `& (intersection)`, and `- (difference)` for set operations.  
+
+```python
+set1 = {1, 2, 3}
+set2 = {3, 4, 5}
+union_set = set1 | set2
+intersection_set = set1 & set2
+difference_set = set1 - set2
 ```
+ 
+
+
 
 
 
