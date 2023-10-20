@@ -215,7 +215,7 @@ def postorder_traversal(node):
         print(node.data, end=' ')
 ```  
 
-##### Level-order Traversal
+### Level-order Traversal
 Reading the data of a tree by moving in a level by level fashion.   
 
 ```c
