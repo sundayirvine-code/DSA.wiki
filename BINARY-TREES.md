@@ -1,11 +1,11 @@
-### DEFINITION
+## DEFINITION
 
 A binary tree is a type of tree data structure where each node in the tree has at most two children, which are referred to as the left child and the right child.   
 The topmost node in a binary tree is called the root node, and it is the starting point for traversing the tree.  
 The nodes in a binary tree are organized into levels, where the root node is at level 0 and its children are at level 1, their children are at level 2, and so on.  
  They can be used to represent hierarchical relationships, such as the file system of a computer or the structure of a family tree.  
 
-### TERMS
+## TERMS
 - `Node`: A single element of a binary tree which contains a value and pointers to its left and right children (or null if it has no children).
 - `Root`: The topmost node of a binary tree.
 - `Leaf`: A node that has no children.
@@ -23,7 +23,7 @@ The nodes in a binary tree are organized into levels, where the root node is at 
 
 ![TREE](https://user-images.githubusercontent.com/86722164/221502214-5ccb68ba-7c22-476d-aa0e-0e674e0ba63b.PNG)
 
-### TYPES OF TREES
+## TYPES OF BINARY TREES
 - `Binary search tree`: A binary tree in which the value of each node 
   in the left subtree is less than or equal to the value of the parent 
   node, and the value of each node in the right subtree is greater 
@@ -39,7 +39,7 @@ The nodes in a binary tree are organized into levels, where the root node is at 
   left and right subtrees of every node differ by at most one.
 
 
-### PROPERTIES
+## PROPERTIES
 - Maximum number of nodes at a level: Given a binary tree of height 
   `h`, the maximum number of nodes that can be present at any level 
   `i` is `2^i`.
@@ -73,44 +73,35 @@ The nodes in a binary tree are organized into levels, where the root node is at 
   heights of the left and right subtrees of any node differ by at most 
   one.  
 
-### STORAGE METHODS
+## STORAGE METHODS
 `Array-based representation`:  
 In this method, the nodes of the binary tree are stored in an array in level order traversal. If a node has index `i`, its left child has index `2i+1`, and its right child has index `2i+2`. This method has the advantage of being very space-efficient, but it is difficult to perform operations such as inserting or deleting nodes.
 
-`Linked list-based representation`:  
+### `Linked list-based representation`:  
 In this method, each node of the binary tree is represented as a struct with three fields: a data field, a left child pointer, and a right child pointer. This method is easy to implement and allows for efficient insertion and deletion of nodes, but it requires more memory than the array-based representation.  
 
-```C
-struct node {
-   int data;   
-   struct node *leftChild;
-   struct node *rightChild;
-};
+```python
+class TreeNode:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
 ```
 
-`Parent pointer-based representation`:  
+### `Parent pointer-based representation`:  
 In this method, each node of the binary tree is represented as a struct with three fields: a data field, a left child pointer, and a parent pointer. The parent pointer points to the node's parent. This method allows for efficient traversal of the tree in both directions, but it requires more memory than the linked list-based representation.
 
-`Implicit tree representation`:  
+### `Implicit tree representation`:  
 In this method, the binary tree is represented as a linear array, where the left child of a node at index `i` is at index `2i+1`, and the right child is at index `2i+2`. Nodes that do not exist in the binary tree are represented as null values. This method is similar to the array-based representation but uses less memory by not storing null nodes.
 
-`Heap-based representation`:  
+### `Heap-based representation`:  
 In this method, the binary tree is represented as a complete binary tree, where each node contains a value greater than or equal to its children. This method is often used for implementing priority queues and allows for efficient insertion and deletion of nodes.  
 
-### BASIC OPERATIONS
-`Traversal`:  
-Traversal is the process of visiting each node in the binary tree once in a specific order. There are three main types of tree traversal: in-order, pre-order, and post-order. 
-- In-order traversal visits the left subtree, then the root, and then 
-  the right subtree. 
-- Pre-order traversal visits the root, then the left subtree, and then 
-  the right subtree. 
-- Post-order traversal visits the left subtree, then the right 
-  subtree, and then the root.
-
-`Insertion`:    
+## BASIC OPERATIONS
+### `Insertion`:    
 The very first insertion creates the tree. Afterwards, whenever an element is to be inserted, first locate its proper location. Start searching from the root node, then if the data is less than the key value, search for the empty location in the left subtree and insert the data. Otherwise, search for the empty location in the right subtree and insert the data.    
 
-`Searching`:  
+### `Searching`:  
 Whenever an element is to be searched, start searching from the root node, then if the data is less than the key value, search for the element in the left subtree. Otherwise, search for the element in the right subtree.     
 Both the search and insert use an iterative approach.  
 
@@ -182,7 +173,9 @@ A binary tree is balanced if the heights of its left and right subtrees differ b
 The size of a binary tree is the number of nodes in the tree. To find the size of a binary tree, we can recursively calculate the size of the left and right subtrees, and return the sum of the sizes plus one.  
  
 
-## Traversal
+## `Traversal`:  
+Traversal is the process of visiting each node in the binary tree once in a specific order. There are three main types of tree traversal: in-order, pre-order, and post-order.  
+
 ### Pre-order
 - Visit root node
 - Visit all the nodes in the left subtree
