@@ -217,12 +217,33 @@ def preorder_traversal(root):
 - Visit all the nodes in the right subtree
 
 ```python
+# Recursive approach
 def inorder_traversal(node):
     if node is not None:
         inorder_traversal(node.left)
         print(node.data, end=' ')
         inorder_traversal(node.right)
-```   
+```  
+
+```python
+# Inorder Traversal (Iterative)
+def inorder_traversal(root):
+    if root is None:
+        return
+
+    stack = []  # Create an empty stack
+    current = root  # Start from the root
+
+    while stack or current:
+        while current:
+            stack.append(current)  # Traverse as far left as possible
+            current = current.left
+
+        current = stack.pop()  # Pop the top node from the stack
+        print(current.data, end=' ')  # Process the node
+        current = current.right  # Move to the right subtree
+```    
+   
 
 ### Post-order
 - Visit all the nodes in the left subtree
@@ -235,12 +256,35 @@ def postorder_traversal(node):
         postorder_traversal(node.left)
         postorder_traversal(node.right)
         print(node.data, end=' ')
+```    
+
+```python
+# Postorder Traversal (Iterative)
+def postorder_traversal(root):
+    if root is None:
+        return
+
+    stack1 = [root]  # Create a stack for the first pass
+    stack2 = []  # Create a second stack to reverse the results
+
+    while stack1:
+        node = stack1.pop()  # Pop the top node from stack1
+        stack2.append(node)  # Push it to stack2
+
+        if node.left:
+            stack1.append(node.left)  # Push the left child (if any) to stack1
+        if node.right:
+            stack1.append(node.right)  # Push the right child (if any) to stack1
+
+    while stack2:
+        node = stack2.pop()  # Pop nodes from stack2 to get the postorder sequence
+        print(node.data, end=' ')
 ```  
 
 ### Level-order Traversal
 Reading the data of a tree by moving in a level by level fashion.   
 
-```c
+```python
 def level_order_traversal(root):
     if root is None:
         return
