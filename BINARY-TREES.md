@@ -6,29 +6,20 @@ The nodes in a binary tree are organized into levels, where the root node is at 
  They can be used to represent hierarchical relationships, such as the file system of a computer or the structure of a family tree.  
 
 ### TERMS
-- `Node`: A single element of a binary tree which contains a value and 
-  pointers to its left and right children (or null if it has no 
-  children).
+- `Node`: A single element of a binary tree which contains a value and pointers to its left and right children (or null if it has no children).
 - `Root`: The topmost node of a binary tree.
 - `Leaf`: A node that has no children.
 - `Parent`: A node that has at least one child.
-- `Child`: A node that is directly below and connected to another node 
-  (its parent).
-- `Sibling`: Nodes that have the same parent are called siblings.
-- `Depth`: The depth of a node is the number of edges from the root to 
-  that node.
-- `Height`: The height of a node is the number of edges on the longest 
-  path from that node to a leaf. The height of a binary tree is the 
-  height of the root node.
-- `Traversal`: The process of visiting every node in a binary tree 
-  exactly once. Common traversal methods include in-order, pre-order, 
-  and post-order.
+- `Child`: A node that is directly below and connected to another node (its parent).
+- `Sibling`: Nodes that have the same parent.
+- `Depth`: The depth of a node is the number of edges from the root to that node.
+- `Height`: The height of a node is the number of edges on the longest path from that node to a leaf. The height of a binary tree is the height of the 
+   root node.
+- `Traversal`: The process of visiting every node in a binary tree exactly once. Common traversal methods include in-order, pre-order, and post-order.
 - `Path`: refers to the sequence of nodes along the edges of a tree.
 - `Subtree`: represents the descendants of a node.
-- `Visiting`: refers to checking the value of a node when control is 
-  on the node.
-- `Key`: represents a value of a node based on which a search 
-  operation is to be carried out for a node.  
+- `Visiting`: refers to checking the value of a node when control is on the node.
+- `Key`: represents a value of a node based on which a search operation is to be carried out for a node.  
 
 ![TREE](https://user-images.githubusercontent.com/86722164/221502214-5ccb68ba-7c22-476d-aa0e-0e674e0ba63b.PNG)
 
@@ -116,14 +107,70 @@ Traversal is the process of visiting each node in the binary tree once in a spec
 - Post-order traversal visits the left subtree, then the right 
   subtree, and then the root.
 
-`Insertion`:  
-To insert a new node into a binary tree, we must first find the appropriate position for the new node. If the tree is a binary search tree, we can insert the node based on its value to maintain the order of the tree.
+`Insertion`:    
+The very first insertion creates the tree. Afterwards, whenever an element is to be inserted, first locate its proper location. Start searching from the root node, then if the data is less than the key value, search for the empty location in the left subtree and insert the data. Otherwise, search for the empty location in the right subtree and insert the data.    
+
+`Searching`:  
+Whenever an element is to be searched, start searching from the root node, then if the data is less than the key value, search for the element in the left subtree. Otherwise, search for the element in the right subtree.     
+Both the search and insert use an iterative approach.  
+
+```python
+class TreeNode:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+class BinarySearchTree:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, data):
+        new_node = TreeNode(data)
+        if self.root is None:
+            self.root = new_node
+        else:
+            current = self.root
+            while True:
+                if data < current.data:
+                    if current.left is None:
+                        current.left = new_node
+                        break
+                    current = current.left
+                elif data > current.data:
+                    if current.right is None:
+                        current.right = new_node
+                        break
+                    current = current.right
+
+    def search(self, data):
+        current = self.root
+        while current is not None:
+            if data == current.data:
+                return True
+            elif data < current.data:
+                current = current.left
+            else:
+                current = current.right
+        return False
+
+# Usage
+bst = BinarySearchTree()
+bst.insert(5)
+bst.insert(3)
+bst.insert(7)
+bst.insert(2)
+bst.insert(4)
+bst.insert(6)
+bst.insert(8)
+
+print(bst.search(4))  # True
+print(bst.search(9))  # False
+    
+```  
 
 `Deletion`:  
 To delete a node from a binary tree, we must first find the node to be deleted. If the node has no children, we can simply delete it. If the node has one child, we can replace it with its child. If the node has two children, we can replace it with the smallest node in its right subtree, or the largest node in its left subtree.
-
-`Searching`:  
-To search for a node in a binary tree, we can perform a traversal of the tree until we find the node with the desired value.
 
 `Finding Height`:  
 The height of a binary tree is the maximum number of edges from the root node to any leaf node. To find the height of a binary tree, we can recursively calculate the height of the left and right subtrees, and return the maximum height plus one.
@@ -133,306 +180,68 @@ A binary tree is balanced if the heights of its left and right subtrees differ b
 
 `Finding Size`:  
 The size of a binary tree is the number of nodes in the tree. To find the size of a binary tree, we can recursively calculate the size of the left and right subtrees, and return the sum of the sizes plus one.  
+ 
 
-
-### IMPLEMENTATION  
-#### Insertion
-##### Algorithm
-The very first insertion creates the tree. Afterwards, whenever an element is to be inserted, first locate its proper location. Start searching from the root node, then if the data is less than the key value, search for the empty location in the left subtree and insert the data. Otherwise, search for the empty location in the right subtree and insert the data.
-
-```c
-If root is NULL 
-   then create root node
-return
-
-If root exists then
-   compare the data with node.data
-   
-   while until insertion position is located
-
-      If data is greater than node.data
-         goto right subtree
-      else
-         goto left subtree
-
-   endwhile 
-   
-   insert data
-	
-end If      
-```  
-
-##### Code
-
-```c
-struct node {
-   int data;   
-   struct node *leftChild;
-   struct node *rightChild;
-};
-```  
-
-```c
-void insert(int data) {
-   struct node *tempNode = (struct node*) malloc(sizeof(struct node));
-   struct node *current;
-   struct node *parent;
-
-   tempNode->data = data;
-   tempNode->leftChild = NULL;
-   tempNode->rightChild = NULL;
-
-   //if tree is empty, create root node
-   if(root == NULL) {
-      root = tempNode;
-   } else {
-      current = root;
-      parent  = NULL;
-
-      while(1) {                
-         parent = current;
-
-         //go to left of the tree
-         if(data < parent->data) {
-            current = current->leftChild;                
-            
-            //insert to the left
-            if(current == NULL) {
-               parent->leftChild = tempNode;
-               return;
-            }
-         }
-			
-         //go to right of the tree
-         else {
-            current = current->rightChild;
-            
-            //insert to the right
-            if(current == NULL) {
-               parent->rightChild = tempNode;
-               return;
-            }
-         }
-      }            
-   }
-}
-```  
-
-#### Search
-##### Algorithm
-Whenever an element is to be searched, start searching from the root node, then if the data is less than the key value, search for the element in the left subtree. Otherwise, search for the element in the right subtree.   
-
-```c
-If root.data is equal to search.data
-   return root
-else
-   while data not found
-
-      If data is greater than node.data
-         goto right subtree
-      else
-         goto left subtree
-         
-      If data found
-         return node
-   endwhile 
-   
-   return data not found
-   
-end if      
-```  
-
-##### Code  
-
-```c
-struct node* search(int data) {
-   struct node *current = root;
-   printf("Visiting elements: ");
-
-   while(current->data != data) {
-      if(current != NULL)
-      printf("%d ",current->data); 
-      
-      //go to left tree
-
-      if(current->data > data) {
-         current = current->leftChild;
-      }
-      //else go to right tree
-      else {                
-         current = current->rightChild;
-      }
-
-      //not found
-      if(current == NULL) {
-         return NULL;
-      }
-   }
-   return current;
-}
-```  
-
-#### Traversal
-##### Pre-order
+## Traversal
+### Pre-order
 - Visit root node
 - Visit all the nodes in the left subtree
 - Visit all the nodes in the right subtree
 
-```c
-void pre_order_traversal(struct node* root) {
-   if(root != NULL) {
-      printf("%d ",root->data);
-      pre_order_traversal(root->leftChild);
-      pre_order_traversal(root->rightChild);
-   }
-}
+```python
+def preorder_traversal(node):
+    if node is not None:
+        print(node.data, end=' ')
+        preorder_traversal(node.left)
+        preorder_traversal(node.right)
 ```  
 
-##### In-order
-###### Recursion
+### In-order
 - First, visit all the nodes in the left subtree
 - Then the root node
 - Visit all the nodes in the right subtree
 
-```c
-void inorder_traversal(struct node* root) {
-   if(root != NULL) {
-      inorder_traversal(root->leftChild);
-      printf("%d ",root->data);          
-      inorder_traversal(root->rightChild);
-   }
-}
+```python
+def inorder_traversal(node):
+    if node is not None:
+        inorder_traversal(node.left)
+        print(node.data, end=' ')
+        inorder_traversal(node.right)
 ```   
-###### Using Stack
-###### Algorithm
-- create an empty stack
-- Initialize the current node as root
-- Push the current node to stack and update current = current->left 
-  until current is NULL
-- If current is NULL and stack is not empty
-  - pop the top item from stack
-  - print the popped item and set current = popped_item->right
-  - go to step 3
-- If current is NULL and stack is empty, then we are done.   
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#define MAX_SIZE 100
-
-struct node {
-    int data;
-    struct node* leftChild;
-    struct node* rightChild;
-};
-
-void inorder_traversal(struct node* root) {
-    struct node* stack[MAX_SIZE];
-    int top = -1;
-    struct node* current = root;
-
-    while (current != NULL || top != -1) {
-        while (current != NULL) {
-            stack[++top] = current;
-            current = current->leftChild;
-        }
-
-        current = stack[top--];
-        printf("%d ", current->data);
-
-        current = current->rightChild;
-    }
-}
-```  
-
-
-##### Post-order
+### Post-order
 - Visit all the nodes in the left subtree
 - Visit all the nodes in the right subtree
 - Visit the root node
 
-```c
-void post_order_traversal(struct node* root) {
-   if(root != NULL) {
-      post_order_traversal(root->leftChild);
-      post_order_traversal(root->rightChild);
-      printf("%d ", root->data);
-   }
-}
+```python
+def postorder_traversal(node):
+    if node is not None:
+        postorder_traversal(node.left)
+        postorder_traversal(node.right)
+        print(node.data, end=' ')
 ```  
 
 ##### Level-order Traversal
-Reading the data of a tree by moving in a level by level fashion.  
-###### Algorithm
-- create an empty queue
-- Initialize a temp_node = root
-- Loop as long as temp_node is not NULL
-  - print temp_node->data
-  - Enqueue temp_node's children starting with left then right
-  - Dequeue a node from our queue and assign its value to temp_node  
+Reading the data of a tree by moving in a level by level fashion.   
 
-```
+```c
+def level_order_traversal(root):
+    if root is None:
+        return
 
-### PYTHON
+    queue = [root]
 
-```Python
-# Tree traversal in Python
+    while queue:
+        node = queue.pop(0)
+        print(node.data, end=' ')
 
-class Node:
-    def __init__(self, item):
-        self.left = None
-        self.right = None
-        self.val = item
-
-
-def inorder(root):
-
-    if root:
-        # Traverse left
-        inorder(root.left)
-        # Traverse root
-        print(str(root.val) + "->", end='')
-        # Traverse right
-        inorder(root.right)
-
-
-def postorder(root):
-
-    if root:
-        # Traverse left
-        postorder(root.left)
-        # Traverse right
-        postorder(root.right)
-        # Traverse root
-        print(str(root.val) + "->", end='')
-
-
-def preorder(root):
-
-    if root:
-        # Traverse root
-        print(str(root.val) + "->", end='')
-        # Traverse left
-        preorder(root.left)
-        # Traverse right
-        preorder(root.right)
-
-
-root = Node(1)
-root.left = Node(2)
-root.right = Node(3)
-root.left.left = Node(4)
-root.left.right = Node(5)
-
-print("Inorder traversal ")
-inorder(root)
-
-print("\nPreorder traversal ")
-preorder(root)
-
-print("\nPostorder traversal ")
-postorder(root)
+        if node.left:
+            queue.append(node.left)
+        if node.right:
+            queue.append(node.right)
 ```  
+ 
 
 
 
