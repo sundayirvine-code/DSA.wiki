@@ -181,13 +181,35 @@ Traversal is the process of visiting each node in the binary tree once in a spec
 - Visit all the nodes in the left subtree
 - Visit all the nodes in the right subtree
 
+recursive:  
 ```python
 def preorder_traversal(node):
     if node is not None:
         print(node.data, end=' ')
         preorder_traversal(node.left)
         preorder_traversal(node.right)
-```  
+```    
+
+iterative:  
+```python
+def preorder_traversal(root):
+    if root is None:
+        return
+
+    stack = [root]
+
+    while stack:
+        node = stack.pop()
+        print(node.data, end=' ')
+
+        # Push the right child first (since we want to visit the left child first)
+        if node.right:
+            stack.append(node.right)
+
+        # Push the left child (so it will be popped after the right child)
+        if node.left:
+            stack.append(node.left)
+``` 
 
 ### In-order
 - First, visit all the nodes in the left subtree
