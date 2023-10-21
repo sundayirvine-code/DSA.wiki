@@ -283,6 +283,8 @@ def postorder_traversal(root):
 
 ### Level-order Traversal
 Reading the data of a tree by moving in a level by level fashion.   
+Breadth-First Search is an algorithm to traverse or search in data structures like a tree or a graph. The algorithm starts with a root node and visit the node itself first. Then traverse its neighbors, traverse its second level neighbors, traverse its third level neighbors, so on and so forth.    
+Typically, we use a queue to help us to do BFS.     
 
 ```python
 def level_order_traversal(root):
