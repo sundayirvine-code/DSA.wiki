@@ -301,7 +301,43 @@ def level_order_traversal(root):
             queue.append(node.left)
         if node.right:
             queue.append(node.right)
+```    
+
+## Top-down Solution  
+The "top-down" approach involves visiting each node first, using its information to compute values, and passing these values down to its children when making recursive calls. Think of it as a preorder traversal  
+For example, consider finding the maximum depth of a binary tree using a "top-down" approach:  
+
+```python
+# Top-down approach
+def maximum_depth_top_down(root, depth=1):
+    if root is None:
+        return 0
+    if root.left is None and root.right is None:
+        return depth
+    left_depth = maximum_depth_top_down(root.left, depth + 1)
+    right_depth = maximum_depth_top_down(root.right, depth + 1)
+    return max(left_depth, right_depth)
 ```  
+
+## Bottom-up Solution:  
+The "bottom-up" approach, on the other hand, involves making recursive calls to children nodes first and then using their returned values to compute the answer for the current node. Think of it as a postorder traversal  
+For instance, when finding the maximum depth of a binary tree using a "bottom-up" approach:  
+
+```python
+# Bottom-up approach
+def maximum_depth_bottom_up(root):
+    if root is None:
+        return 0
+    left_depth = maximum_depth_bottom_up(root.left)
+    right_depth = maximum_depth_bottom_up(root.right)
+    return max(left_depth, right_depth) + 1
+```   
+
+Recursion can be challenging to grasp, but it's a powerful tool for tree problem-solving. When faced with a tree problem, consider two questions:
+* Can you define parameters to help nodes determine their answers?
+* Can you use these parameters and the node's value to derive parameters for its children?
+If both questions have affirmative answers, the "top-down" approach is suitable. Alternatively, if you can compute the node's answer based on its children's answers, the "bottom-up" approach may be the way to go.  
+Practice is essential to become proficient in solving tree problems recursively.
  
 
 
