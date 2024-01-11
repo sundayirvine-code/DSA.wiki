@@ -199,9 +199,9 @@ You can use operators like `| (union)`, `& (intersection)`, and `- (difference)`
 ```python
 set1 = {1, 2, 3}
 set2 = {3, 4, 5}
-union_set = set1 | set2
-intersection_set = set1 & set2
-difference_set = set1 - set2
+union_set = set1 | set2 # {1, 2, 3, 4, 5}
+intersection_set = set1 & set2 # {3}
+difference_set = set1 - set2 # {1,2}
 ```   
 
 ### Set Comparison:
